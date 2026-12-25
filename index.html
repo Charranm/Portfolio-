@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -30,9 +30,9 @@
               hover: '#059669',
             },
             slatebg: {
-              dark: '#0d1117',
-              card: '#131922',
-              light: '#f8fafc',
+              dark: '#070b11',
+              card: '#0f1621',
+              light: '#f4f7fb',
             },
           },
         },
@@ -40,24 +40,31 @@
     };
   </script>
 
+  <!-- Three.js CDN for interactive 3D background -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
   <style>
-    /* Subtle background grid pattern */
-    .bg-grid-dark {
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
+    /* Full-screen interactive 3D canvas layer */
+    #bg-3d {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
     }
-    .bg-grid-light {
-      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
+
+    /* Glass card surfaces so the 3D render subtly shows through */
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     /* Smooth view transitions */
     @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -65,7 +72,7 @@
       }
     }
     .animate-fade-in {
-      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Subtle scrollbar */
@@ -81,7 +88,7 @@
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.4);
+      background: rgba(148, 163, 184, 0.45);
     }
 
     /* Inline code inside blog reader */
@@ -100,63 +107,55 @@
       color: #047857;
     }
 
-    /* Print / Save CV Friendly Styles */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      header,
-      #grid-bg,
-      #ambient-glow,
-      #project-filters,
-      #toast,
-      .no-print {
-        display: none !important;
-      }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
-      section {
-        padding-top: 1.25rem !important;
-        padding-bottom: 1.25rem !important;
-        break-inside: avoid;
-      }
+    /* Subtle gradient text */
+    .hero-gradient {
+      background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html:not(.dark) .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 30%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
-<body class="bg-slatebg-light text-slate-900 dark:bg-slatebg-dark dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-400">
-  <!-- Ambient Background Grid & Glow -->
-  <div id="grid-bg" class="fixed inset-0 pointer-events-none bg-grid-light dark:bg-grid-dark z-0"></div>
-  <div id="ambient-glow" class="fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-64 bg-emerald-500/10 dark:bg-emerald-500/[0.07] blur-[100px] pointer-events-none z-0"></div>
+<body class="bg-slatebg-light text-slate-900 dark:bg-slatebg-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/20 selection:text-emerald-400">
+  <!-- Interactive 3D Background Canvas -->
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
+
+  <!-- Soft ambient radial glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-5xl h-72 bg-emerald-500/10 dark:bg-emerald-500/[0.08] blur-[120px] pointer-events-none z-0"></div>
 
   <!-- =========================================================
-       STICKY MINIMAL NAVBAR
+       STICKY GLASS NAVBAR
        ========================================================= -->
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0d1117]/80 backdrop-blur-md">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-white/[0.07] bg-white/70 dark:bg-[#070b11]/70 glass-card">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a
         href="#home"
         onclick="closeArticleView()"
         class="font-mono font-semibold text-sm sm:text-base tracking-tight flex items-center gap-2 text-slate-900 dark:text-white hover:opacity-80 transition-opacity"
       >
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
         <span>charran.dev</span>
       </a>
 
       <nav class="flex items-center gap-1 sm:gap-1.5">
-        <a href="#projects" onclick="closeArticleView()" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">Projects</a>
-        <a href="#blog" onclick="closeArticleView()" class="px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">Blog</a>
-        <a href="#experience" onclick="closeArticleView()" class="hidden sm:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">Experience</a>
-        <a href="#skills" onclick="closeArticleView()" class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">Skills</a>
+        <a href="#projects" onclick="closeArticleView()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Projects</a>
+        <a href="#blog" onclick="closeArticleView()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Blog</a>
+        <a href="#experience" onclick="closeArticleView()" class="hidden sm:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Experience</a>
+        <a href="#skills" onclick="closeArticleView()" class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Skills</a>
 
         <!-- Theme Toggle Button -->
         <button
           id="theme-toggle"
           type="button"
           aria-label="Toggle dark and light mode"
-          class="ml-1 sm:ml-2 p-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 transition-all"
+          class="ml-1.5 p-2 rounded-lg border border-slate-300/80 dark:border-white/[0.1] bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-all"
         >
           <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -174,88 +173,108 @@
        ========================================================= -->
   <main id="main-content" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-20">
     <!-- 1. HERO SECTION -->
-    <section id="home" class="pt-14 sm:pt-24 pb-14 sm:pb-20 animate-fade-in">
-      <!-- Status Badge -->
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs mb-6">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        <span>Liverpool, UK · Open to London &amp; Remote</span>
+    <section id="home" class="pt-14 sm:pt-20 pb-12 sm:pb-16 animate-fade-in">
+      <div class="max-w-3xl">
+        <!-- Status Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 glass-card text-emerald-700 dark:text-emerald-400 font-mono text-xs mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Liverpool, UK · Open to London &amp; Remote</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight hero-gradient leading-[1.1]">
+          Charran Mohanraj
+        </h1>
+        <p class="mt-3 font-mono text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
+          Operations &amp; Data Analyst · MSc Data Analytics &amp; AI
+        </p>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-700 dark:text-slate-300/90 leading-relaxed">
+          Detail-focused analyst with hands-on experience in regulated financial services. Skilled in
+          <span class="text-slate-900 dark:text-white font-semibold">Dynamics 365, SharePoint, Power BI (DAX), Python, SQL</span>,
+          and <span class="text-slate-900 dark:text-white font-semibold">Excel (VBA)</span>—turning complex operational data into
+          audit-ready management information and high-signal machine learning models.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition-all"
+          >
+            View Projects
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="#blog"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300/80 dark:border-white/[0.12] bg-white/60 dark:bg-white/[0.04] glass-card hover:border-emerald-500/50 text-slate-800 dark:text-slate-200 font-medium text-sm transition-all"
+          >
+            Read Blog
+          </a>
+          <!-- Opens the uploaded Charran_Mohanraj_CV.pdf directly -->
+          <a
+            href="./Charran_Mohanraj_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300/80 dark:border-white/[0.12] bg-white/60 dark:bg-white/[0.04] glass-card hover:border-emerald-500/50 text-slate-800 dark:text-slate-200 font-mono text-xs sm:text-sm transition-all"
+          >
+            <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            View / Download CV
+          </a>
+        </div>
+
+        <!-- Direct Contact Chips -->
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-mono">
+          <button
+            type="button"
+            onclick="copyEmail()"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300/70 dark:border-white/[0.08] bg-white/55 dark:bg-[#0f1621]/70 glass-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-all"
+          >
+            <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>vimalmohanraj72@gmail.com</span>
+          </button>
+          <a
+            href="tel:+447741016075"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-300/70 dark:border-white/[0.08] bg-white/55 dark:bg-[#0f1621]/70 glass-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-all"
+          >
+            <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>+44 7741 016075</span>
+          </a>
+        </div>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-        Charran Mohanraj
-      </h1>
-      <p class="mt-2 font-mono text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
-        Operations &amp; Data Analyst | MSc Data Analytics &amp; AI
-      </p>
-
-      <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-        Detail-focused analyst with hands-on experience in regulated financial services. Skilled in
-        <span class="text-slate-900 dark:text-slate-200 font-medium">Dynamics 365, SharePoint, Power BI (DAX), Python, SQL</span>,
-        and <span class="text-slate-900 dark:text-slate-200 font-medium">Excel (VBA)</span>—turning complex operational data into
-        audit-ready management information and high-signal machine learning models.
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="mt-8 flex flex-wrap items-center gap-3 no-print">
-        <a
-          href="#projects"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-medium text-sm shadow-lg shadow-emerald-500/20 transition-all"
-        >
-          View Projects
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-        <a
-          href="#blog"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.07] text-slate-800 dark:text-slate-200 font-medium text-sm transition-all"
-        >
-          Read Blog
-        </a>
-        <a
-          href="./Charran_Mohanraj_CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          download="Charran_Mohanraj_CV.pdf"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.03] hover:border-emerald-500/50 text-slate-700 dark:text-slate-300 font-mono text-xs sm:text-sm transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          Download CV (PDF)
-        </a>
-
-      <!-- Direct Contact Pills -->
-      <div class="mt-8 flex flex-wrap items-center gap-3 text-xs sm:text-sm font-mono">
-        <button
-          type="button"
-          onclick="copyEmail()"
-          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-all"
-        >
-          <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span>vimalmohanraj72@gmail.com</span>
-        </button>
-        <a
-          href="tel:+447741016075"
-          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-all"
-        >
-          <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-          </svg>
-          <span>+44 7741 016075</span>
-        </a>
+      <!-- Impact Highlights Strip -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
+          <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">0.883</div>
+          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Peak Silhouette Score</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
+          <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">+40–50 dBm</div>
+          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Published UAV RF Gain</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
+          <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">69.3%</div>
+          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">MSc High Merit (Liverpool)</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
+          <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">4x Cloud</div>
+          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">IBM · GCP · AWS · Azure</div>
+        </div>
       </div>
     </section>
 
-    <hr class="border-slate-200 dark:border-white/[0.06]" />
+    <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
     <!-- 2. FEATURED PROJECTS SECTION -->
-    <section id="projects" class="py-14 sm:py-18">
+    <section id="projects" class="py-14 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// selected work</p>
@@ -263,101 +282,103 @@
         </div>
 
         <!-- Working Category Filters -->
-        <div id="project-filters" class="flex flex-wrap gap-1.5 no-print"></div>
+        <div id="project-filters" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
     </section>
 
-    <hr class="border-slate-200 dark:border-white/[0.06]" />
+    <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
     <!-- 3. TECHNICAL BLOG SECTION -->
-    <section id="blog" class="py-14 sm:py-18 no-print">
+    <section id="blog" class="py-14 sm:py-16">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// technical writing</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Blog &amp; Case Studies</h2>
       </div>
 
-      <div id="blog-list" class="flex flex-col gap-3"></div>
+      <div id="blog-list" class="grid grid-cols-1 gap-3.5"></div>
     </section>
 
-    <hr class="border-slate-200 dark:border-white/[0.06] no-print" />
+    <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
     <!-- 4. EXPERIENCE TIMELINE -->
-    <section id="experience" class="py-14 sm:py-18">
+    <section id="experience" class="py-14 sm:py-16">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// career history</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Experience</h2>
       </div>
 
-      <div class="relative border-l border-slate-200 dark:border-white/[0.1] ml-3 space-y-8">
-        <!-- Dream Bricks -->
-        <div class="relative pl-6 sm:pl-8">
-          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-slatebg-light dark:ring-slatebg-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Junior Data Analyst (Freelance)</h3>
-            <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Dec 2025 – Present</span>
+      <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-6 sm:p-8">
+        <div class="relative border-l border-slate-300/80 dark:border-white/[0.12] ml-2 space-y-8">
+          <!-- Dream Bricks -->
+          <div class="relative pl-6 sm:pl-8">
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Junior Data Analyst (Freelance)</h3>
+              <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Dec 2025 – Present</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Dream Bricks Financial Ltd, UK (Mortgage &amp; Financial Services)</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
+              <li>Designed and maintained Power BI dashboards tracking customer onboarding volumes and loan documentation status.</li>
+              <li>Managed regulated client records, financial document flows, and case histories in Dynamics 365 and SharePoint.</li>
+              <li>Cleaned, reconciled, and validated raw enterprise database extracts in Excel for scheduled operational MI reporting.</li>
+            </ul>
           </div>
-          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Dream Bricks Financial Ltd, UK (Mortgage &amp; Financial Services)</p>
-          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
-            <li>Designed and maintained Power BI dashboards tracking customer onboarding volumes and loan documentation status.</li>
-            <li>Managed regulated client records, financial document flows, and case histories in Dynamics 365 and SharePoint.</li>
-            <li>Cleaned, reconciled, and validated raw enterprise database extracts in Excel for scheduled operational MI reporting.</li>
-          </ul>
-        </div>
 
-        <!-- Lefties -->
-        <div class="relative pl-6 sm:pl-8">
-          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-slatebg-light dark:ring-slatebg-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Part-Time Sales Assistant</h3>
-            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Sep 2025 – Present</span>
+          <!-- Lefties -->
+          <div class="relative pl-6 sm:pl-8">
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Part-Time Sales Assistant</h3>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Sep 2025 – Present</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Lefties, UK</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Delivered consistent customer service and supported accurate sales and stock records following store procedures alongside freelance analyst work.
+            </p>
           </div>
-          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Lefties, UK</p>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Delivered consistent customer service and supported accurate sales and stock records following store procedures alongside freelance analyst work.
-          </p>
-        </div>
 
-        <!-- Primark -->
-        <div class="relative pl-6 sm:pl-8">
-          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-slatebg-light dark:ring-slatebg-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Part-Time Sales Assistant</h3>
-            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">May 2025 – Sep 2025</span>
+          <!-- Primark -->
+          <div class="relative pl-6 sm:pl-8">
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Part-Time Sales Assistant</h3>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">May 2025 – Sep 2025</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Primark, UK</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Maintained store standards, teamwork, and accurate stock procedures while completing my MSc Data Analytics &amp; AI.
+            </p>
           </div>
-          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Primark, UK</p>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Maintained store standards, teamwork, and accurate stock procedures while completing my MSc Data Analytics &amp; AI.
-          </p>
-        </div>
 
-        <!-- Readylink -->
-        <div class="relative pl-6 sm:pl-8">
-          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-slatebg-light dark:ring-slatebg-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Customer Support Analyst</h3>
-            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Jun 2023 – Jul 2024</span>
+          <!-- Readylink -->
+          <div class="relative pl-6 sm:pl-8">
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">Customer Support Analyst</h3>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Jun 2023 – Jul 2024</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Readylink Ltd, Coimbatore, India</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Investigated and resolved customer queries end to end, handled escalations calmly, and maintained accurate case records to service standards.
+            </p>
           </div>
-          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Readylink Ltd, Coimbatore, India</p>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Investigated and resolved customer queries end to end, handled escalations calmly, and maintained accurate case records to service standards.
-          </p>
         </div>
       </div>
     </section>
 
-    <hr class="border-slate-200 dark:border-white/[0.06]" />
+    <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
     <!-- 5. EDUCATION & CERTIFICATIONS -->
-    <section id="education" class="py-14 sm:py-18">
+    <section id="education" class="py-14 sm:py-16">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// academic &amp; credentials</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Education &amp; Certifications</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-6">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-6">
           <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Sep 2024 – 2025</span>
           <h3 class="mt-1.5 text-lg font-semibold text-slate-900 dark:text-white">MSc Data Analytics &amp; AI</h3>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">University of Liverpool, UK</p>
@@ -366,70 +387,70 @@
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-6">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-6">
           <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Jul 2020 – May 2024</span>
           <h3 class="mt-1.5 text-lg font-semibold text-slate-900 dark:text-white">B.E. Electronics &amp; Communication Engineering</h3>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Sri Krishna College of Engineering, India</p>
-          <p class="mt-3 inline-flex items-center px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
+          <p class="mt-3 inline-flex items-center px-2.5 py-1 rounded-md font-mono text-xs bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
             GPA: 8.1 / 10
           </p>
         </div>
       </div>
 
       <!-- Certifications Strip -->
-      <div class="mt-5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5">
+      <div class="mt-5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
         <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Certifications &amp; Simulations</h3>
         <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300">IBM Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300">Google Cloud Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300">AWS Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300">Microsoft Azure Certified</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">IBM Certified</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">Google Cloud Certified</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">AWS Certified</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">Microsoft Azure Certified</span>
           <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Deloitte Australia Data Analytics Simulation (Forage)</span>
         </div>
       </div>
     </section>
 
-    <hr class="border-slate-200 dark:border-white/[0.06]" />
+    <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
     <!-- 6. TECHNICAL SKILLS BY DOMAIN -->
-    <section id="skills" class="py-14 sm:py-18">
+    <section id="skills" class="py-14 sm:py-16">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// capabilities</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Technical Skills</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Core Programming</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Core Programming</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Python (NumPy, Pandas, scikit-learn, SciPy, Matplotlib, Plotly, Streamlit), SQL, MATLAB, Java, C++
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Machine Learning &amp; AI</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Machine Learning &amp; AI</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Spectral Clustering, PCA, K-Means, Graph Laplacians, Manifold Learning, Silhouette / Davies-Bouldin / Calinski-Harabasz Validation
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Data Engineering &amp; ETL</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Data Engineering &amp; ETL</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Data Validation &amp; Hygiene, Missing-Value Safeguards, Feature Transformation, Deduplication, Relational Schema Design
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Business Intelligence &amp; Viz</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Business Intelligence &amp; Viz</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Power BI (DAX, Slicers, Geospatial Maps), Tableau, Excel (Advanced Formulas, VBA), Streamlit, Folium GIS
           </p>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5 sm:col-span-2">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Tools &amp; Platforms</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5 sm:col-span-2">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Tools &amp; Platforms</h3>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Microsoft Dynamics 365, SharePoint, Microsoft Office Suite, Git / GitHub, VS Code
           </p>
         </div>
@@ -437,23 +458,23 @@
     </section>
 
     <!-- 7. FOOTER -->
-    <footer class="pt-12 border-t border-slate-200 dark:border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <footer class="pt-12 border-t border-slate-300/60 dark:border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Let's connect.</h3>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Liverpool, UK · Open to London Market operations, data &amp; MI roles.</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 no-print">
+      <div class="flex flex-wrap items-center gap-3">
         <button
           type="button"
           onclick="copyEmail()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-slatebg-card hover:border-emerald-500/50 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 transition-all"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300/80 dark:border-white/[0.1] bg-white/65 dark:bg-[#0f1621]/65 glass-card hover:border-emerald-500/50 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 transition-all"
         >
           <span>vimalmohanraj72@gmail.com</span>
         </button>
         <a
           href="tel:+447741016075"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-slatebg-card hover:border-emerald-500/50 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 transition-all"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300/80 dark:border-white/[0.1] bg-white/65 dark:bg-[#0f1621]/65 glass-card hover:border-emerald-500/50 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 transition-all"
         >
           <span>+44 7741 016075</span>
         </a>
@@ -481,11 +502,13 @@
       Back to portfolio &amp; blog
     </button>
 
-    <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400 mb-3"></div>
-    <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4"></h1>
-    <div id="article-tags" class="flex flex-wrap gap-2 mb-10"></div>
+    <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0f1621]/80 glass-card p-6 sm:p-10">
+      <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400 mb-3"></div>
+      <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4"></h1>
+      <div id="article-tags" class="flex flex-wrap gap-2 mb-8"></div>
 
-    <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
+      <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
+    </div>
   </article>
 
   <!-- =========================================================
@@ -504,7 +527,7 @@
   </div>
 
   <!-- =========================================================
-       DATA & APPLICATION LOGIC
+       DATA, UI & THREE.JS 3D SCENE LOGIC
        ========================================================= -->
   <script>
     const EMAIL = 'vimalmohanraj72@gmail.com';
@@ -717,6 +740,137 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       },
     ];
 
+    // Interactive Three.js 3D Background (Mouse-tracking wireframe + particle constellation)
+    let update3DTheme = () => {};
+    function init3DBackground() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('bg-3d');
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(
+        55,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+      );
+      camera.position.z = 26;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // Group for smooth mouse-driven rotation
+      const mainGroup = new THREE.Group();
+      scene.add(mainGroup);
+
+      // 1. Floating Wireframe Icosahedron (subtle centerpiece off to the right)
+      const wireGeo = new THREE.IcosahedronGeometry(7.2, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.16,
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      wireMesh.position.set(10, 1.5, -2);
+      mainGroup.add(wireMesh);
+
+      // Inner rotating ring
+      const ringGeo = new THREE.TorusGeometry(9.8, 0.04, 12, 90);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x34d399,
+        transparent: true,
+        opacity: 0.22,
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.position.copy(wireMesh.position);
+      ringMesh.rotation.x = Math.PI / 2.6;
+      mainGroup.add(ringMesh);
+
+      // 2. Ambient 3D Particle Field
+      const particleCount = 160;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 60;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 35;
+      }
+      const particlesGeo = new THREE.BufferGeometry();
+      particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particlesMat = new THREE.PointsMaterial({
+        color: 0x34d399,
+        size: 0.22,
+        transparent: true,
+        opacity: 0.55,
+      });
+      const particlePoints = new THREE.Points(particlesGeo, particlesMat);
+      mainGroup.add(particlePoints);
+
+      // Theme sync helper
+      update3DTheme = (isDark) => {
+        if (isDark) {
+          wireMat.color.setHex(0x10b981);
+          wireMat.opacity = 0.16;
+          ringMat.color.setHex(0x34d399);
+          ringMat.opacity = 0.22;
+          particlesMat.color.setHex(0x34d399);
+          particlesMat.opacity = 0.55;
+        } else {
+          wireMat.color.setHex(0x059669);
+          wireMat.opacity = 0.14;
+          ringMat.color.setHex(0x047857);
+          ringMat.opacity = 0.18;
+          particlesMat.color.setHex(0x0f766e);
+          particlesMat.opacity = 0.45;
+        }
+      };
+
+      // Mouse tracking
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Animation loop
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // Smooth easing toward mouse position
+        targetX += (mouseX - targetX) * 0.045;
+        targetY += (mouseY - targetY) * 0.045;
+
+        mainGroup.rotation.y = targetX * 0.35;
+        mainGroup.rotation.x = -targetY * 0.22;
+
+        // Gentle continuous motion
+        wireMesh.rotation.y += 0.0028;
+        wireMesh.rotation.x += 0.0014;
+        ringMesh.rotation.z -= 0.002;
+        particlePoints.rotation.y += 0.0005;
+
+        // Subtle camera parallax
+        camera.position.x = targetX * 1.8;
+        camera.position.y = targetY * 1.2;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      }
+
+      update3DTheme(document.documentElement.classList.contains('dark'));
+      animate();
+    }
+
     // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     function initTheme() {
@@ -730,6 +884,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
     themeToggleBtn.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      update3DTheme(isDark);
     });
 
     // Projects Filtering & Rendering
@@ -744,10 +899,10 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
             <button
               type="button"
               onclick="setCategory('${cat}')"
-              class="px-3 py-1 rounded-full text-xs font-mono transition-all border ${
+              class="px-3 py-1 rounded-full text-xs font-mono transition-all border glass-card ${
                 isActive
                   ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-400'
-                  : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'border-slate-300/80 dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.02] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }"
             >
               ${cat}
@@ -772,7 +927,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       document.getElementById('projects-grid').innerHTML = filtered
         .map(
           p => `
-          <div class="group rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5 sm:p-6 flex flex-col justify-between hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-0.5">
+          <div class="group rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5 sm:p-6 flex flex-col justify-between hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-200 hover:-translate-y-0.5">
             <div>
               <div class="flex items-start justify-between gap-2 mb-1.5">
                 <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">${p.meta}</span>
@@ -790,7 +945,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
                 ${p.tags
                   .map(
                     tag => `
-                  <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300">
+                  <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                     ${tag}
                   </span>`
                   )
@@ -798,7 +953,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
               </div>
               ${
                 p.link
-                  ? `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-white/[0.06]">
+                  ? `<div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.06]">
                        <a
                          href="${p.link}"
                          target="_blank"
@@ -827,7 +982,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
         <button
           type="button"
           onclick="openArticle('${post.id}')"
-          class="text-left group rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-slatebg-card p-5 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all"
+          class="text-left group rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all"
         >
           <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-slate-500 dark:text-slate-400 mb-1.5">
             <span>${post.date}</span>
@@ -951,6 +1106,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
     // Init
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      init3DBackground();
       document.getElementById('year').textContent = new Date().getFullYear();
       renderFilters();
       renderProjects();
