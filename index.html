@@ -1,3 +1,13 @@
+The code you pasted has four issues that would break the page if committed as-is:
+
+1. **Duplicate HTML:** The entire `<!DOCTYPE html> ... </html>` document was pasted twice back-to-back.
+2. **Syntax error in `renderProjects()`:** A doubled `${` (`${ ${ p.link || p.github ...`) and missing closing `</div></div>` backticks broke the JavaScript, which would leave the projects, certifications, and blog blank.
+3. **Unclosed Hero section:** `<section id="home">` was missing its closing `</section>` tag.
+4. **Typo:** `Data Analst` in the hero subtitle instead of `Data Analyst`.
+
+Here is the cleaned, single `index.html` with all four issues fixed and the **`View on GitHub`** link (`[https://github.com/Charranm/sphlablablah](https://github.com/Charranm/sphlablablah)`) properly added to the Spectral Clustering project card. Replace everything in your `index.html` with this:
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
@@ -171,7 +181,7 @@
           Charran Mohanraj
         </h1>
         <p class="mt-3 font-mono text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
-          Data Analst · Statistical Methods, ML &amp; Data Governance
+          Data Analyst · Statistical Methods, ML &amp; Data Governance
         </p>
 
         <p class="mt-5 text-base sm:text-lg text-slate-700 dark:text-slate-300/90 leading-relaxed">
@@ -231,6 +241,7 @@
           </a>
         </div>
       </div>
+    </section>
 
     <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
@@ -614,7 +625,7 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
           },
           {
             type: 'p',
-            text: 'Every run scores each kernel on <strong>Silhouette</strong> (peaking at <strong>0.883</strong>), <strong>Davies–Bouldin</strong> (lower is better), and <strong>Calinski–Harabasz</strong> (higher is better), renders polar radar comparisons across Sales, Profit, Quantity, Discount, and Profit Margin, and exports a clean <code>US_Ecommerce_Clustered.csv</code> directly for Power BI.',
+            text: 'Every run scores each kernel on <strong>Silhouette</strong> (peaking at <strong>0.883</strong>), <strong>Davies–Bouldin</strong> (lower is better), and <strong>Calinski–Harabasz</strong> (higher is better), renders polar radar comparisons across Sales, Profit, Quantity, Discount, and Profit Margin, and exports a clean <code>US_Ecommerce_Clustered.csv</code> directly for Power BI. <a href="https://github.com/Charranm/sphlablablah" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 hover:underline">View the repository on GitHub →</a>',
           },
         ],
       },
@@ -871,7 +882,6 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
                   .join('')}
               </div>
               ${
-                             ${
                 p.link || p.github
                   ? `<div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-wrap items-center gap-x-5 gap-y-2">
                        ${
@@ -897,6 +907,10 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
                      </div>`
                   : ''
               }
+            </div>
+          </div>
+        `
+        )
         .join('');
     }
 
@@ -1047,3 +1061,5 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
   </script>
 </body>
 </html>
+
+```
