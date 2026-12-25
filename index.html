@@ -1,13 +1,3 @@
-The code you pasted has four issues that would break the page if committed as-is:
-
-1. **Duplicate HTML:** The entire `<!DOCTYPE html> ... </html>` document was pasted twice back-to-back.
-2. **Syntax error in `renderProjects()`:** A doubled `${` (`${ ${ p.link || p.github ...`) and missing closing `</div></div>` backticks broke the JavaScript, which would leave the projects, certifications, and blog blank.
-3. **Unclosed Hero section:** `<section id="home">` was missing its closing `</section>` tag.
-4. **Typo:** `Data Analst` in the hero subtitle instead of `Data Analyst`.
-
-Here is the cleaned, single `index.html` with all four issues fixed and the **`View on GitHub`** link (`[https://github.com/Charranm/sphlablablah](https://github.com/Charranm/sphlablablah)`) properly added to the Spectral Clustering project card. Replace everything in your `index.html` with this:
-
-```html
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
