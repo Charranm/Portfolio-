@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>charran.dev — Charran Mohanraj | Operations & Data Analyst</title>
+  <title>charran.dev — Charran Mohanraj | Data Scientist</title>
 
   <!-- Google Fonts: Inter (sans) & JetBrains Mono (mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,7 +44,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
-    /* Full-screen interactive 3D canvas layer */
     #bg-3d {
       position: fixed;
       inset: 0;
@@ -54,13 +53,11 @@
       pointer-events: none;
     }
 
-    /* Glass card surfaces so the 3D render subtly shows through */
     .glass-card {
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
-    /* Smooth view transitions */
     @keyframes fadeIn {
       from {
         opacity: 0;
@@ -75,7 +72,6 @@
       animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Subtle scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -91,7 +87,6 @@
       background: rgba(148, 163, 184, 0.45);
     }
 
-    /* Inline code inside blog reader */
     .prose-custom code:not(pre code) {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.875em;
@@ -107,7 +102,6 @@
       color: #047857;
     }
 
-    /* Subtle gradient text */
     .hero-gradient {
       background: linear-gradient(135deg, #ffffff 30%, #6ee7b7 100%);
       -webkit-background-clip: text;
@@ -121,15 +115,10 @@
   </style>
 </head>
 <body class="bg-slatebg-light text-slate-900 dark:bg-slatebg-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/20 selection:text-emerald-400">
-  <!-- Interactive 3D Background Canvas -->
   <canvas id="bg-3d" aria-hidden="true"></canvas>
-
-  <!-- Soft ambient radial glow -->
   <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-5xl h-72 bg-emerald-500/10 dark:bg-emerald-500/[0.08] blur-[120px] pointer-events-none z-0"></div>
 
-  <!-- =========================================================
-       STICKY GLASS NAVBAR
-       ========================================================= -->
+  <!-- STICKY GLASS NAVBAR -->
   <header class="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-white/[0.07] bg-white/70 dark:bg-[#070b11]/70 glass-card">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a
@@ -148,9 +137,9 @@
         <a href="#projects" onclick="closeArticleView()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Projects</a>
         <a href="#blog" onclick="closeArticleView()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Blog</a>
         <a href="#experience" onclick="closeArticleView()" class="hidden sm:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Experience</a>
+        <a href="#education" onclick="closeArticleView()" class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Credentials</a>
         <a href="#skills" onclick="closeArticleView()" class="hidden md:inline-block px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] transition-colors">Skills</a>
 
-        <!-- Theme Toggle Button -->
         <button
           id="theme-toggle"
           type="button"
@@ -168,34 +157,29 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       MAIN PORTFOLIO CONTENT
-       ========================================================= -->
+  <!-- MAIN PORTFOLIO CONTENT -->
   <main id="main-content" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-20">
     <!-- 1. HERO SECTION -->
     <section id="home" class="pt-14 sm:pt-20 pb-12 sm:pb-16 animate-fade-in">
       <div class="max-w-3xl">
-        <!-- Status Badge -->
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 glass-card text-emerald-700 dark:text-emerald-400 font-mono text-xs mb-6">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Liverpool, UK · Open to London &amp; Remote</span>
+          <span>Liverpool, UK · Open to Relocate &amp; Remote</span>
         </div>
 
         <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight hero-gradient leading-[1.1]">
           Charran Mohanraj
         </h1>
         <p class="mt-3 font-mono text-sm sm:text-base text-emerald-600 dark:text-emerald-400">
-          Operations &amp; Data Analyst · MSc Data Analytics &amp; AI
+          Data Scientist · Statistical Methods, ML &amp; Data Governance
         </p>
 
         <p class="mt-5 text-base sm:text-lg text-slate-700 dark:text-slate-300/90 leading-relaxed">
-          Detail-focused analyst with hands-on experience in regulated financial services. Skilled in
-          <span class="text-slate-900 dark:text-white font-semibold">Dynamics 365, SharePoint, Power BI (DAX), Python, SQL</span>,
-          and <span class="text-slate-900 dark:text-white font-semibold">Excel (VBA)</span>—turning complex operational data into
-          audit-ready management information and high-signal machine learning models.
+          Detail-focused data scientist and analyst with an MSc in Data Analytics &amp; AI (University of Liverpool) and hands-on experience in regulated financial services. Skilled in
+          <span class="text-slate-900 dark:text-white font-semibold">Python, SQL, Power BI (DAX), Tableau, Excel (VBA)</span>,
+          and <span class="text-slate-900 dark:text-white font-semibold">Dynamics 365 / SharePoint</span>—turning raw enterprise data into statistical models and audit-ready management information.
         </p>
 
-        <!-- Primary Action Buttons -->
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#projects"
@@ -212,7 +196,6 @@
           >
             Read Blog
           </a>
-          <!-- Opens the uploaded Charran_Mohanraj_CV.pdf directly -->
           <a
             href="./Charran_Mohanraj_CV.pdf"
             target="_blank"
@@ -226,7 +209,6 @@
           </a>
         </div>
 
-        <!-- Direct Contact Chips -->
         <div class="mt-6 flex flex-wrap items-center gap-2.5 text-xs font-mono">
           <button
             type="button"
@@ -257,16 +239,16 @@
           <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Peak Silhouette Score</div>
         </div>
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
+          <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">5 Kernels</div>
+          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Multi-Affinity Benchmarking</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
           <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">+40–50 dBm</div>
           <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">Published UAV RF Gain</div>
         </div>
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
           <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">69.3%</div>
           <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">MSc High Merit (Liverpool)</div>
-        </div>
-        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-4">
-          <div class="font-mono text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">4x Cloud</div>
-          <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">IBM · GCP · AWS · Azure</div>
         </div>
       </div>
     </section>
@@ -280,8 +262,6 @@
           <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// selected work</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Featured Projects</h2>
         </div>
-
-        <!-- Working Category Filters -->
         <div id="project-filters" class="flex flex-wrap gap-1.5"></div>
       </div>
 
@@ -296,7 +276,6 @@
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// technical writing</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Blog &amp; Case Studies</h2>
       </div>
-
       <div id="blog-list" class="grid grid-cols-1 gap-3.5"></div>
     </section>
 
@@ -311,7 +290,6 @@
 
       <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-6 sm:p-8">
         <div class="relative border-l border-slate-300/80 dark:border-white/[0.12] ml-2 space-y-8">
-          <!-- Dream Bricks -->
           <div class="relative pl-6 sm:pl-8">
             <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -322,11 +300,10 @@
             <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
               <li>Designed and maintained Power BI dashboards tracking customer onboarding volumes and loan documentation status.</li>
               <li>Managed regulated client records, financial document flows, and case histories in Dynamics 365 and SharePoint.</li>
-              <li>Cleaned, reconciled, and validated raw enterprise database extracts in Excel for scheduled operational MI reporting.</li>
+              <li>Monitored exceptions, highlighted missing items, and reconciled raw enterprise database extracts in Excel for scheduled MI reporting.</li>
             </ul>
           </div>
 
-          <!-- Lefties -->
           <div class="relative pl-6 sm:pl-8">
             <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -339,7 +316,6 @@
             </p>
           </div>
 
-          <!-- Primark -->
           <div class="relative pl-6 sm:pl-8">
             <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -352,7 +328,6 @@
             </p>
           </div>
 
-          <!-- Readylink -->
           <div class="relative pl-6 sm:pl-8">
             <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600"></span>
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
@@ -361,7 +336,7 @@
             </div>
             <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Readylink Ltd, Coimbatore, India</p>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Investigated and resolved customer queries end to end, handled escalations calmly, and maintained accurate case records to service standards.
+              Investigated customer queries to root cause, handled escalations professionally, and maintained accurate case records to service standards.
             </p>
           </div>
         </div>
@@ -370,7 +345,7 @@
 
     <hr class="border-slate-300/60 dark:border-white/[0.06]" />
 
-    <!-- 5. EDUCATION & CERTIFICATIONS -->
+    <!-- 5. EDUCATION & VERIFIED CERTIFICATIONS -->
     <section id="education" class="py-14 sm:py-16">
       <div class="mb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// academic &amp; credentials</p>
@@ -397,17 +372,8 @@
         </div>
       </div>
 
-      <!-- Certifications Strip -->
-      <div class="mt-5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
-        <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Certifications &amp; Simulations</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">IBM Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">Google Cloud Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">AWS Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300">Microsoft Azure Certified</span>
-          <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Deloitte Australia Data Analytics Simulation (Forage)</span>
-        </div>
-      </div>
+      <!-- Verified Certificates Grid -->
+      <div id="certs-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
     <hr class="border-slate-300/60 dark:border-white/[0.06]" />
@@ -421,7 +387,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Core Programming</h3>
+          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Programming Languages</h3>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Python (NumPy, Pandas, scikit-learn, SciPy, Matplotlib, Plotly, Streamlit), SQL, MATLAB, Java, C++
           </p>
@@ -430,21 +396,21 @@
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
           <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Machine Learning &amp; AI</h3>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            Spectral Clustering, PCA, K-Means, Graph Laplacians, Manifold Learning, Silhouette / Davies-Bouldin / Calinski-Harabasz Validation
+            Spectral Clustering, PCA, K-Means, Graph Laplacians, Supervised &amp; Unsupervised Learning, Statistical Modelling
           </p>
         </div>
 
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
           <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Data Engineering &amp; ETL</h3>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            Data Validation &amp; Hygiene, Missing-Value Safeguards, Feature Transformation, Deduplication, Relational Schema Design
+            Data Validation &amp; Cleaning, Missing-Value Safeguards, Feature Transformation, Schema Design, Deduplication
           </p>
         </div>
 
         <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5">
           <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2.5">Business Intelligence &amp; Viz</h3>
           <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            Power BI (DAX, Slicers, Geospatial Maps), Tableau, Excel (Advanced Formulas, VBA), Streamlit, Folium GIS
+            Power BI (DAX, Slicers, Maps), Tableau, Excel (Advanced Formulas, VBA), Streamlit, Plotly, Folium GIS
           </p>
         </div>
 
@@ -461,7 +427,7 @@
     <footer class="pt-12 border-t border-slate-300/60 dark:border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Let's connect.</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Liverpool, UK · Open to London Market operations, data &amp; MI roles.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Liverpool, UK · Seeking full-time data science roles (open to relocate &amp; remote).</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
@@ -487,9 +453,7 @@
     </div>
   </main>
 
-  <!-- =========================================================
-       FULL BLOG ARTICLE READER VIEW
-       ========================================================= -->
+  <!-- FULL BLOG ARTICLE READER VIEW -->
   <article id="article-reader" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24 animate-fade-in">
     <button
       type="button"
@@ -506,14 +470,11 @@
       <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400 mb-3"></div>
       <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4"></h1>
       <div id="article-tags" class="flex flex-wrap gap-2 mb-8"></div>
-
       <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
     </div>
   </article>
 
-  <!-- =========================================================
-       TOAST NOTIFICATION
-       ========================================================= -->
+  <!-- TOAST NOTIFICATION -->
   <div
     id="toast"
     role="status"
@@ -526,20 +487,17 @@
     <span id="toast-message">Copied to clipboard</span>
   </div>
 
-  <!-- =========================================================
-       DATA, UI & THREE.JS 3D SCENE LOGIC
-       ========================================================= -->
   <script>
     const EMAIL = 'vimalmohanraj72@gmail.com';
 
     const PROJECTS = [
       {
-        title: 'Customer Risk Segmentation Dashboard',
+        title: 'US E-Commerce Spectral Clustering Dashboard',
         category: 'ML & AI',
         meta: 'Python · Streamlit · Power BI',
         description:
-          'Segmented a 3,312-row US e-commerce dataset using PCA and multi-affinity Spectral Clustering (k-NN, RBF, precomputed kernels), reaching a 0.883 Silhouette Score with Davies-Bouldin & Calinski-Harabasz validation. Built interactive Folium US state maps and DAX Power BI metrics (profit margin, order frequency, tiered discount classification).',
-        tags: ['Spectral Clustering', 'PCA', '0.883 Silhouette', 'Folium', 'DAX'],
+          'Built a 4-tab Streamlit analytics app on the 2020 US e-commerce dataset (3,312 rows) comparing 5 spectral affinity methods (Nearest Neighbors, RBF, Precomputed, Cosine, Manhattan) with @st.cache_data caching, polar radar profiles, Silhouette/Davies-Bouldin/Calinski-Harabasz validation (0.883 Silhouette), Folium US state mapping, and a clustered CSV export for Power BI DAX dashboards.',
+        tags: ['Spectral Clustering', '5 Affinity Methods', 'Streamlit', 'Folium', 'Power BI'],
         highlight: '0.883 Silhouette',
       },
       {
@@ -547,7 +505,7 @@
         category: 'BI & Data',
         meta: 'Deloitte Australia / Forage',
         description:
-          'Completed a forensic analytics simulation detecting anomalous invoicing, classifying transaction risk, cross-referencing entity relationships, and delivering an interactive Tableau executive dashboard to communicate compliance exposures.',
+          'Completed a forensic technology simulation detecting anomalous invoicing, classifying transaction risk, cross-referencing entity relationships, and delivering an interactive Tableau executive dashboard to communicate compliance exposures.',
         tags: ['Fraud Detection', 'Risk Classification', 'Tableau', 'Excel'],
         highlight: 'Compliance & Risk',
       },
@@ -572,99 +530,111 @@
       },
     ];
 
+    const CERTIFICATIONS = [
+      {
+        title: 'Data Analytics Job Simulation',
+        issuer: 'Deloitte Australia (Forage)',
+        date: 'Jul 2025',
+        note: 'Code: dp6j7LGknaMFpM3it',
+        link: '',
+      },
+      {
+        title: 'Business Analytics with Excel: Elementary to Advanced',
+        issuer: 'Johns Hopkins University (Coursera)',
+        date: 'Jun 2024',
+        note: 'ID: SAGCNA5H5NTD',
+        link: 'https://coursera.org/verify/SAGCNA5H5NTD',
+      },
+      {
+        title: 'Process Automation Bootcamp',
+        issuer: 'Celonis Academy',
+        date: 'Sep 2022',
+        note: 'Foundational Badge',
+        link: 'https://www.credly.com/go/83WdehIl',
+      },
+      {
+        title: 'Cloud & Virtualization Concepts',
+        issuer: 'VMware IT Academy',
+        date: 'Knowledge',
+        note: 'Cloud Infrastructure',
+        link: '',
+      },
+      {
+        title: 'AWS Educate: Cloud Literacy Inventor',
+        issuer: 'Amazon Web Services',
+        date: 'Sep 2022',
+        note: 'Digital Certificate',
+        link: '',
+      },
+      {
+        title: 'Ethics In Engineering Practice',
+        issuer: 'NPTEL / IIT Kharagpur',
+        date: 'Aug–Oct 2022',
+        note: '8-Week Course',
+        link: '',
+      },
+    ];
+
     const POSTS = [
       {
         id: 'spectral-clustering-customer-risk',
         date: 'Dec 2026',
-        readTime: '6 min read',
-        title: 'Why Spectral Graph Clustering Outperforms K-Means on Customer Risk',
+        readTime: '7 min read',
+        title: 'Benchmarking 5 Spectral Clustering Kernels in Streamlit',
         excerpt:
-          'Walking through my multi-affinity Spectral Clustering pipeline in Python—with zero-division safeguards, StandardScaler, 5-component PCA, and graph kernel evaluation.',
-        tags: ['Python', 'Machine Learning', 'Clustering'],
+          'How I built a cached multi-affinity Spectral Clustering engine comparing Nearest Neighbors, RBF, Precomputed, Cosine, and Manhattan kernels with Plotly radar charts and Folium US state mapping.',
+        tags: ['Python', 'Streamlit', 'Clustering'],
         content: [
           {
             type: 'p',
-            text: 'Standard centroid-based clustering like K-Means assumes spherical, convex clusters. In real e-commerce customer datasets, risk and purchasing behaviours form non-linear manifold structures—so K-Means frequently misclassifies high-margin low-volume accounts alongside heavy-discount buyers.',
+            text: 'Centroid-based algorithms like K-Means assume spherical clusters. For non-linear customer purchasing behaviour, I built a 4-tab Streamlit application comparing five spectral affinity matrices side by side: <code>nearest_neighbors</code>, <code>rbf</code>, <code>precomputed</code>, <code>cosine</code>, and <code>manhattan</code>.',
           },
           {
             type: 'h2',
-            text: 'Zero-Safe Feature Engineering & PCA Orthogonalisation',
+            text: 'Cached Multi-Affinity Spectral Clustering Runner',
           },
           {
             type: 'p',
-            text: 'Before constructing the Graph Laplacian (<code>L = D - W</code>), I sanitise every derived feature using <code>np.where</code> to prevent zero-division errors and NaNs, then apply <code>StandardScaler</code> and 5-component PCA to capture over 92% of variance while eliminating multicollinearity.',
+            text: 'Wrapping the clustering engine in <code>@st.cache_data</code> keeps interactive sidebar sliders (<code>k</code>, <code>gamma</code>, and <code>neighbors</code>) snappy while sanitising NaN/Inf values and clamping negative similarity entries before calling <code>SpectralClustering(affinity="precomputed")</code>.',
           },
           {
             type: 'code',
             lang: 'python',
-            code: `import numpy as np
-import pandas as pd
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
-from sklearn.cluster import SpectralClustering
-from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
-from sklearn.metrics.pairwise import rbf_kernel
+            code: `@st.cache_data
+def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10):
+    X_input = np.nan_to_num(X_input, nan=0.0, posinf=0.0, neginf=0.0)
+    n_clusters = min(n_clusters, X_input.shape[0])
 
-def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 1000):
-    df_us = df[df['Country'] == 'United States'].copy()
-    df_sampled = df_us.sample(n=min(sample_size, len(df_us)), random_state=42).copy()
+    if method == "precomputed":
+        affinity_matrix = X_input
+    elif method == "rbf":
+        affinity_matrix = rbf_kernel(X_input, gamma=gamma)
+    elif method == "nearest_neighbors":
+        affinity_matrix = kneighbors_graph(
+            X_input, n_neighbors=min(neighbors, X_input.shape[0] - 1), include_self=True
+        ).toarray()
+    elif method == "cosine":
+        affinity_matrix = cosine_similarity(X_input)
+    elif method == "manhattan":
+        from sklearn.metrics import pairwise_distances
+        affinity_matrix = np.exp(-pairwise_distances(X_input, metric="manhattan"))
+    else:
+        raise ValueError(f"Unknown method '{method}'")
 
-    # Zero-division safe derived features
-    df_sampled['Profit Margin'] = np.where(
-        df_sampled['Sales'] != 0, df_sampled['Profit'] / df_sampled['Sales'], 0.0
+    affinity_matrix = np.nan_to_num(affinity_matrix, nan=0.0, posinf=0.0, neginf=0.0)
+    affinity_matrix[affinity_matrix < 0] = 0
+
+    sc = SpectralClustering(
+        n_clusters=n_clusters,
+        affinity="precomputed",
+        assign_labels="kmeans",
+        random_state=42,
     )
-    df_sampled['Unit Price'] = np.where(
-        df_sampled['Quantity'] != 0, df_sampled['Sales'] / df_sampled['Quantity'], 0.0
-    )
-    df_sampled['Discounted Price'] = df_sampled['Sales'] * (1.0 - df_sampled['Discount'])
-
-    feature_cols = ['Sales', 'Quantity', 'Discount', 'Profit',
-                    'Profit Margin', 'Unit Price', 'Discounted Price']
-    features = df_sampled[feature_cols].replace([np.inf, -np.inf], np.nan).fillna(0.0)
-
-    # Standardisation & 5-component PCA
-    X_scaled = StandardScaler().fit_transform(features)
-    X_pca = np.nan_to_num(
-        PCA(n_components=5, random_state=42).fit_transform(X_scaled),
-        nan=0.0, posinf=0.0, neginf=0.0
-    )
-
-    # Multi-affinity evaluation: k-NN, RBF, Precomputed
-    eval_results, label_store = {}, {}
-
-    sc_nn = SpectralClustering(n_clusters=3, affinity='nearest_neighbors', n_neighbors=5,
-                               assign_labels='kmeans', random_state=42)
-    labels_nn = sc_nn.fit_predict(X_pca)
-    eval_results['nearest_neighbors'] = silhouette_score(X_pca, labels_nn)
-    label_store['nearest_neighbors'] = labels_nn
-
-    sc_rbf = SpectralClustering(n_clusters=3, affinity='rbf', gamma=1.0,
-                                assign_labels='kmeans', random_state=42)
-    labels_rbf = sc_rbf.fit_predict(X_pca)
-    eval_results['rbf'] = silhouette_score(X_pca, labels_rbf)
-    label_store['rbf'] = labels_rbf
-
-    affinity_matrix = rbf_kernel(X_pca, gamma=1.0)
-    sc_pre = SpectralClustering(n_clusters=3, affinity='precomputed',
-                                assign_labels='kmeans', random_state=42)
-    labels_pre = sc_pre.fit_predict(affinity_matrix)
-    eval_results['precomputed'] = silhouette_score(X_pca, labels_pre)
-    label_store['precomputed'] = labels_pre
-
-    best_affinity = max(eval_results, key=eval_results.get)
-    df_sampled['Cluster'] = label_store[best_affinity]
-
-    return {
-        'df_clustered': df_sampled,
-        'best_method': best_affinity,
-        'silhouette': eval_results[best_affinity],
-        'davies_bouldin': davies_bouldin_score(X_pca, df_sampled['Cluster']),
-        'calinski_harabasz': calinski_harabasz_score(X_pca, df_sampled['Cluster']),
-    }`,
+    return sc.fit_predict(affinity_matrix)`,
           },
           {
             type: 'p',
-            text: 'Evaluating across three graph topologies ensured that the winning <strong>0.883 Silhouette Score</strong> reflected genuine structural separation rather than an arbitrary kernel choice.',
+            text: 'Every run scores each kernel on <strong>Silhouette</strong> (peaking at <strong>0.883</strong>), <strong>Davies–Bouldin</strong> (lower is better), and <strong>Calinski–Harabasz</strong> (higher is better), renders polar radar comparisons across Sales, Profit, Quantity, Discount, and Profit Margin, and exports a clean <code>US_Ecommerce_Clustered.csv</code> directly for Power BI.',
           },
         ],
       },
@@ -740,30 +710,23 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       },
     ];
 
-    // Interactive Three.js 3D Background (Mouse-tracking wireframe + particle constellation)
+    // Interactive Three.js 3D Background
     let update3DTheme = () => {};
     function init3DBackground() {
       if (typeof THREE === 'undefined') return;
       const canvas = document.getElementById('bg-3d');
       const scene = new THREE.Scene();
 
-      const camera = new THREE.PerspectiveCamera(
-        55,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        1000
-      );
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
       camera.position.z = 26;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
-      // Group for smooth mouse-driven rotation
       const mainGroup = new THREE.Group();
       scene.add(mainGroup);
 
-      // 1. Floating Wireframe Icosahedron (subtle centerpiece off to the right)
       const wireGeo = new THREE.IcosahedronGeometry(7.2, 1);
       const wireMat = new THREE.MeshBasicMaterial({
         color: 0x10b981,
@@ -775,7 +738,6 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       wireMesh.position.set(10, 1.5, -2);
       mainGroup.add(wireMesh);
 
-      // Inner rotating ring
       const ringGeo = new THREE.TorusGeometry(9.8, 0.04, 12, 90);
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0x34d399,
@@ -787,7 +749,6 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       ringMesh.rotation.x = Math.PI / 2.6;
       mainGroup.add(ringMesh);
 
-      // 2. Ambient 3D Particle Field
       const particleCount = 160;
       const positions = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount; i++) {
@@ -806,7 +767,6 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       const particlePoints = new THREE.Points(particlesGeo, particlesMat);
       mainGroup.add(particlePoints);
 
-      // Theme sync helper
       update3DTheme = (isDark) => {
         if (isDark) {
           wireMat.color.setHex(0x10b981);
@@ -825,12 +785,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
         }
       };
 
-      // Mouse tracking
-      let mouseX = 0;
-      let mouseY = 0;
-      let targetX = 0;
-      let targetY = 0;
-
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
       window.addEventListener('mousemove', (e) => {
         mouseX = (e.clientX / window.innerWidth) * 2 - 1;
         mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -842,28 +797,19 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      // Animation loop
       function animate() {
         requestAnimationFrame(animate);
-
-        // Smooth easing toward mouse position
         targetX += (mouseX - targetX) * 0.045;
         targetY += (mouseY - targetY) * 0.045;
-
         mainGroup.rotation.y = targetX * 0.35;
         mainGroup.rotation.x = -targetY * 0.22;
-
-        // Gentle continuous motion
         wireMesh.rotation.y += 0.0028;
         wireMesh.rotation.x += 0.0014;
         ringMesh.rotation.z -= 0.002;
         particlePoints.rotation.y += 0.0005;
-
-        // Subtle camera parallax
         camera.position.x = targetX * 1.8;
         camera.position.y = targetY * 1.2;
         camera.lookAt(scene.position);
-
         renderer.render(scene, camera);
       }
 
@@ -887,7 +833,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       update3DTheme(isDark);
     });
 
-    // Projects Filtering & Rendering
+    // Projects Filtering
     const categories = ['All', 'ML & AI', 'BI & Data', 'Research'];
     let activeCategory = 'All';
 
@@ -919,11 +865,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
     }
 
     function renderProjects() {
-      const filtered =
-        activeCategory === 'All'
-          ? PROJECTS
-          : PROJECTS.filter(p => p.category === activeCategory);
-
+      const filtered = activeCategory === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === activeCategory);
       document.getElementById('projects-grid').innerHTML = filtered
         .map(
           p => `
@@ -944,22 +886,14 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
               <div class="flex flex-wrap gap-1.5">
                 ${p.tags
                   .map(
-                    tag => `
-                  <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
-                    ${tag}
-                  </span>`
+                    tag => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-200/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">${tag}</span>`
                   )
                   .join('')}
               </div>
               ${
                 p.link
                   ? `<div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/[0.06]">
-                       <a
-                         href="${p.link}"
-                         target="_blank"
-                         rel="noopener noreferrer"
-                         class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
-                       >
+                       <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:underline">
                          Read Published Paper (PDF)
                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14" />
@@ -975,7 +909,30 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
         .join('');
     }
 
-    // Blog List & Article Reader
+    function renderCertifications() {
+      document.getElementById('certs-grid').innerHTML = CERTIFICATIONS.map(
+        c => `
+        <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-[#0f1621]/65 glass-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">${c.date}</span>
+              <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${c.note}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white leading-snug">${c.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${c.issuer}</p>
+          </div>
+          ${
+            c.link
+              ? `<a href="${c.link}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 font-mono text-xs text-emerald-600 dark:text-emerald-400 hover:underline">
+                   Verify Credential →
+                 </a>`
+              : ''
+          }
+        </div>
+      `
+      ).join('');
+    }
+
     function renderBlogList() {
       document.getElementById('blog-list').innerHTML = POSTS.map(
         post => `
@@ -998,10 +955,7 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
           <div class="mt-3 flex flex-wrap gap-1.5">
             ${post.tags
               .map(
-                tag => `
-              <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-                #${tag.toLowerCase().replace(/\s+/g, '-')}
-              </span>`
+                tag => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">#${tag.toLowerCase().replace(/\s+/g, '-')}</span>`
               )
               .join('')}
           </div>
@@ -1021,31 +975,19 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       document.getElementById('article-meta').innerHTML = `<span>${post.date}</span><span>·</span><span>${post.readTime}</span>`;
       document.getElementById('article-title').textContent = post.title;
       document.getElementById('article-tags').innerHTML = post.tags
-        .map(
-          t => `<span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">#${t.toLowerCase().replace(/\s+/g, '-')}</span>`
-        )
+        .map(t => `<span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">#${t.toLowerCase().replace(/\s+/g, '-')}</span>`)
         .join('');
 
       document.getElementById('article-body').innerHTML = post.content
         .map((block, idx) => {
-          if (block.type === 'h2') {
-            return `<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white pt-4">${block.text}</h2>`;
-          }
-          if (block.type === 'p') {
-            return `<p>${block.text}</p>`;
-          }
+          if (block.type === 'h2') return `<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white pt-4">${block.text}</h2>`;
+          if (block.type === 'p') return `<p>${block.text}</p>`;
           if (block.type === 'code') {
             return `
               <div class="rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-950 text-slate-100 overflow-hidden my-6">
                 <div class="flex items-center justify-between px-4 py-2 border-b border-white/[0.08] bg-white/[0.03] font-mono text-xs text-slate-400">
                   <span>${block.lang}</span>
-                  <button
-                    type="button"
-                    onclick="copyCodeBlock(${idx}, '${post.id}')"
-                    class="hover:text-emerald-400 transition-colors"
-                  >
-                    Copy
-                  </button>
+                  <button type="button" onclick="copyCodeBlock(${idx}, '${post.id}')" class="hover:text-emerald-400 transition-colors">Copy</button>
                 </div>
                 <pre class="p-4 overflow-x-auto font-mono text-xs sm:text-sm leading-relaxed"><code>${escapeHtml(block.code)}</code></pre>
               </div>
@@ -1065,7 +1007,6 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       document.getElementById('main-content').classList.remove('hidden');
     }
 
-    // Toast & Clipboard Helpers
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1103,13 +1044,13 @@ def execute_spectral_clustering_pipeline(df: pd.DataFrame, sample_size: int = 10
       copyText(post.content[blockIdx].code, 'Code snippet copied');
     }
 
-    // Init
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       init3DBackground();
       document.getElementById('year').textContent = new Date().getFullYear();
       renderFilters();
       renderProjects();
+      renderCertifications();
       renderBlogList();
     });
   </script>
