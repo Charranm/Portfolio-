@@ -19,40 +19,42 @@
 
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f4f6fb;
       --text: #0f172a;
       --muted: #475569;
       --subtle: #64748b;
-      --accent: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.1);
-      --accent-border: rgba(16, 185, 129, 0.25);
-      --card-bg: rgba(255, 255, 255, 0.78);
+      --accent: #2563eb;
+      --accent-2: #a855f7;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-border: rgba(37, 99, 235, 0.25);
+      --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.68));
       --card-border: rgba(15, 23, 42, 0.08);
-      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
-      --header-bg: rgba(255, 255, 255, 0.8);
-      --pill-bg: rgba(226, 232, 240, 0.75);
+      --card-shadow: 0 12px 34px -12px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --header-bg: rgba(255, 255, 255, 0.82);
+      --pill-bg: rgba(226, 232, 240, 0.78);
       --pill-text: #334155;
-      --btn-primary-bg: #0f172a;
+      --btn-primary-bg: linear-gradient(135deg, #2563eb, #7c3aed);
       --btn-primary-text: #ffffff;
       --line: rgba(15, 23, 42, 0.12);
     }
 
     html.dark {
-      --bg: #05080f;
-      --text: #f1f5f9;
+      --bg: #04070e;
+      --text: #f8fafc;
       --muted: #cbd5e1;
       --subtle: #94a3b8;
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.12);
-      --accent-border: rgba(52, 211, 153, 0.28);
-      --card-bg: rgba(12, 18, 29, 0.78);
-      --card-border: rgba(255, 255, 255, 0.09);
-      --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-      --header-bg: rgba(5, 8, 15, 0.8);
+      --accent: #60a5fa;
+      --accent-2: #e879f9;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.3);
+      --card-bg: linear-gradient(145deg, rgba(16, 23, 38, 0.82), rgba(7, 10, 18, 0.72));
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 14px 38px -12px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --header-bg: rgba(4, 7, 14, 0.82);
       --pill-bg: rgba(255, 255, 255, 0.08);
       --pill-text: #e2e8f0;
-      --btn-primary-bg: #10b981;
-      --btn-primary-text: #052e16;
+      --btn-primary-bg: linear-gradient(135deg, #3b82f6, #a855f7);
+      --btn-primary-text: #ffffff;
       --line: rgba(255, 255, 255, 0.14);
     }
 
@@ -60,25 +62,26 @@
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; transition: background-color 0.25s ease, color 0.25s ease; }
 
-    /* Lightweight CSS ambient glow (no WebGL cost on mobile) */
-    .glow { position: fixed; border-radius: 9999px; filter: blur(95px); pointer-events: none; z-index: 0; }
-    .glow-1 { top: -10%; right: 0; width: 45vw; height: 45vw; background: rgba(16, 185, 129, 0.14); }
-    .glow-2 { bottom: -10%; left: -5%; width: 40vw; height: 40vw; background: rgba(56, 189, 248, 0.14); }
-    html.dark .glow-1 { background: rgba(16, 185, 129, 0.1); }
-    html.dark .glow-2 { background: rgba(56, 189, 248, 0.09); }
+    /* Ambient Glows (Blue & Legion Purple/Pink — no green) */
+    .glow { position: fixed; border-radius: 9999px; filter: blur(105px); pointer-events: none; z-index: 0; }
+    .glow-1 { top: -10%; right: 2%; width: 45vw; height: 45vw; background: rgba(59, 130, 246, 0.16); }
+    .glow-2 { bottom: -10%; left: -4%; width: 42vw; height: 42vw; background: rgba(168, 85, 247, 0.14); }
+    html.dark .glow-1 { background: rgba(37, 99, 235, 0.18); }
+    html.dark .glow-2 { background: rgba(217, 70, 239, 0.13); }
 
-    #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: none; }
+    #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: auto; display: none; }
     @media (min-width: 1024px) { #bg-3d { display: block; } }
 
-    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px; pointer-events: none; }
+    .container a, .container button, .container .card, .container details { pointer-events: auto; }
     .narrow { max-width: 820px; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Header */
-    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--card-border); background: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--card-border); background: var(--header-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
     .nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #ec4899); }
     nav { display: flex; align-items: center; gap: 4px; }
     .nav-link { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: background 0.2s, color 0.2s; }
     .nav-link:hover { color: var(--text); background: var(--pill-bg); }
@@ -89,37 +92,49 @@
     html.dark .icon-moon { display: none; }
 
     /* Scroll progress bar */
-    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(to right, #10b981, #2dd4bf); z-index: 50; }
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(to right, #3b82f6, #a855f7, #ec4899); z-index: 50; }
 
-    /* Views (SPA routing for instant, flicker-free subpages) */
+    /* Views */
     .view { display: none; padding-bottom: 84px; animation: fadeIn 0.26s ease-out both; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Reusable Glass Card */
-    .card { background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 16px; padding: 22px; transition: border-color 0.2s, transform 0.2s; }
+    /* Reusable Glossy Glass Card */
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 16px; padding: 22px; transition: border-color 0.2s, transform 0.2s; }
     a.card:hover, button.card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
 
-    /* Typography & Layout */
+    /* Typography & Split-Screen Hero */
     .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 20px; }
-    .hero { min-height: 82vh; display: grid; grid-template-columns: 1fr; align-items: center; gap: 32px; padding: 48px 0; }
-    @media (min-width: 1024px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-    .hero-title { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; background: linear-gradient(135deg, #0f172a 30%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    html.dark .hero-title { background: linear-gradient(135deg, #ffffff 25%, #6ee7b7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero { min-height: 82vh; display: grid; grid-template-columns: 1fr; align-items: center; gap: 32px; padding: 48px 0 28px; }
+    @media (min-width: 1024px) { .hero { grid-template-columns: 1.02fr 0.98fr; } }
+    .hero-title { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; background: linear-gradient(135deg, #0f172a 20%, #2563eb 65%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    html.dark .hero-title { background: linear-gradient(135deg, #ffffff 20%, #60a5fa 65%, #e879f9 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero-role { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--accent); }
-    .hero-desc { margin-top: 16px; font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.65; }
+    .hero-desc { margin-top: 16px; font-size: 16px; color: var(--muted); max-width: 540px; line-height: 1.65; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--card-border); transition: opacity 0.2s, border-color 0.2s; }
-    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
-    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28); }
+    .btn-primary:hover { opacity: 0.92; }
     .btn-glass { background: var(--card-bg); color: var(--text); }
     .btn-glass:hover { border-color: var(--accent-border); }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .chip { padding: 6px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--muted); text-decoration: none; cursor: pointer; }
     .chip:hover { border-color: var(--accent-border); color: var(--text); }
 
-    .section { padding: 56px 0; }
+    /* Slide Controls (Time / News / FlyRank / Game) */
+    .controls-row { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+    .dots-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); }
+    .dot-btn { width: 8px; height: 8px; border-radius: 999px; border: none; background: var(--subtle); opacity: 0.45; cursor: pointer; transition: width 0.25s, opacity 0.25s, background 0.25s; }
+    .dot-btn.active { width: 26px; opacity: 1; background: linear-gradient(90deg, #3b82f6, #ec4899); }
+    .play-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 11px; }
+    .slide-label { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--subtle); }
+
+    /* Mobile OLED Screen Card (No 3D laptop on mobile) */
+    .mobile-screen-card { display: block; width: 100%; max-width: 420px; margin: 12px 0 6px; padding: 20px; border-radius: 18px; background: #03050a; color: #f8fafc; border: 2px solid #334155; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35), 0 0 24px rgba(168, 85, 247, 0.16); }
+    @media (min-width: 1024px) { .mobile-screen-card { display: none; } }
+
+    .section { padding: 52px 0; }
     .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
     .h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; }
     .h3 { font-size: 16px; font-weight: 700; color: var(--text); }
@@ -131,16 +146,25 @@
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
+    /* Skills Icon Badges */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .skills-grid { grid-template-columns: repeat(4, 1fr); } }
+    .skill-tile { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    .skill-icon { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); }
+    .skill-name { font-size: 14px; font-weight: 700; color: var(--text); }
+    .skill-sub { font-size: 11px; color: var(--subtle); font-family: 'JetBrains Mono', monospace; }
+
     /* Timeline */
     .timeline { border-left: 1px solid var(--line); margin-left: 6px; padding-left: 22px; display: flex; flex-direction: column; gap: 24px; }
     .t-item { position: relative; }
     .t-dot { position: absolute; left: -27px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--subtle); }
-    .t-dot.now { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
+    .t-dot.now { background: linear-gradient(135deg, #3b82f6, #ec4899); box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.22); }
     .t-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; align-items: baseline; }
 
     /* Tags & Filters */
     .tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--pill-bg); color: var(--pill-text); }
-    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-btn { padding: 5px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--muted); cursor: pointer; }
     .filter-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
@@ -201,15 +225,32 @@
         <p class="hero-desc">
           MSc Data Analytics &amp; AI (University of Liverpool) with hands-on experience in regulated financial services, Python, SQL, Power BI (DAX), and applied machine learning.
         </p>
+
         <div class="btn-row">
           <a href="#projects" class="btn btn-primary">Explore Projects →</a>
           <a href="#blog" class="btn btn-glass">Read Blog</a>
           <a href="./Charran_Mohanraj_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass mono" style="font-size:13px;">View / Download CV</a>
         </div>
+
         <div class="chip-row">
           <button type="button" class="chip" onclick="copyEmail()">vimalmohanraj72@gmail.com</button>
           <a href="https://www.linkedin.com/in/charran-mohanraj-868390220/" target="_blank" rel="noopener noreferrer" class="chip">LinkedIn ↗</a>
         </div>
+
+        <!-- Laptop Screen Slide Controls -->
+        <div class="controls-row">
+          <div class="dots-pill" role="tablist" aria-label="Laptop screen slides">
+            <button type="button" class="dot-btn active" data-slide="0" aria-label="Live time and weather"></button>
+            <button type="button" class="dot-btn" data-slide="1" aria-label="Live AI news"></button>
+            <button type="button" class="dot-btn" data-slide="2" aria-label="FlyRank AI internship"></button>
+            <button type="button" class="dot-btn" data-slide="3" aria-label="Playable graph game"></button>
+          </div>
+          <button type="button" id="play-toggle" class="play-btn" aria-label="Pause or play slides">❚❚</button>
+          <span id="slide-label" class="slide-label">Time &amp; Weather</span>
+        </div>
+
+        <!-- Mobile OLED Card (replaces 3D laptop on phones) -->
+        <div id="mobile-screen" class="mobile-screen-card"></div>
       </div>
       <div></div>
     </div>
@@ -238,9 +279,16 @@
       </div>
     </div>
 
+    <!-- Skills with Symbols -->
+    <div class="section" style="padding-top:24px;">
+      <div class="eyebrow">01 / Technical Toolkit</div>
+      <h2 class="h2">Skills &amp; Technologies</h2>
+      <div id="skills-grid" class="skills-grid"></div>
+    </div>
+
     <!-- Subpage Portals -->
     <div class="section">
-      <div class="eyebrow">01 / Dedicated Pages</div>
+      <div class="eyebrow">02 / Dedicated Pages</div>
       <h2 class="h2">Deep Dives &amp; Case Studies</h2>
       <div class="grid-2">
         <a href="#projects" class="card" style="text-decoration:none;display:block;">
@@ -258,7 +306,7 @@
 
     <!-- Experience -->
     <div class="section">
-      <div class="eyebrow">02 / Career History</div>
+      <div class="eyebrow">03 / Career History</div>
       <h2 class="h2">Experience</h2>
       <div class="card" style="max-width:720px;">
         <div class="timeline">
@@ -295,7 +343,7 @@
 
     <!-- Education & Certifications -->
     <div class="section">
-      <div class="eyebrow">03 / Credentials</div>
+      <div class="eyebrow">04 / Credentials</div>
       <h2 class="h2">Education &amp; Certifications</h2>
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="card">
@@ -321,7 +369,7 @@
             <div class="eyebrow" style="margin-bottom:2px;">Currently Learning &amp; Planned</div>
             <h3 class="h3">Upskilling Roadmap</h3>
           </div>
-          <span class="tag" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.28);">In Progress · 2026–2027</span>
+          <span class="tag tag-accent">In Progress · 2026–2027</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           <span class="tag">Docker (Containerisation)</span>
@@ -363,24 +411,6 @@
             </div>
           </div>
         </details>
-      </div>
-    </div>
-
-    <!-- Skills -->
-    <div class="section" style="padding-top:16px;">
-      <div class="grid-3">
-        <div class="card">
-          <div class="eyebrow">Programming</div>
-          <p class="muted-sm">Python (NumPy, Pandas, scikit-learn, SciPy, Plotly, Streamlit), SQL, MATLAB, Java, C++</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">ML &amp; Statistics</div>
-          <p class="muted-sm">Spectral Clustering, PCA, K-Means, Graph Laplacians, Statistical Modelling</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">BI &amp; Platforms</div>
-          <p class="muted-sm">Power BI (DAX), Tableau, Excel (VBA), Dynamics 365, SharePoint, Folium, Git/GitHub · <em>Learning: Docker, Snowflake</em></p>
-        </div>
       </div>
     </div>
 
@@ -437,6 +467,134 @@
 
   <script>
     const EMAIL = 'vimalmohanraj72@gmail.com';
+    const SLIDE_NAMES = ['Time & Weather', 'AI & Data News', 'FlyRank AI', 'Graph Game (1→5)'];
+    let activeSlide = 0;
+    let isPlaying = true;
+    let slideTimer;
+
+    // Live Liverpool weather (Open-Meteo API)
+    const weatherState = { temp: '--', condition: 'Loading...', city: 'Liverpool, UK' };
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=53.4084&longitude=-2.9916&current=temperature_2m,weather_code&timezone=Europe/London')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.current) return;
+        weatherState.temp = `${Math.round(d.current.temperature_2m)}°C`;
+        const code = d.current.weather_code;
+        weatherState.condition = code === 0 ? 'Clear sky' : code <= 3 ? 'Partly cloudy' : code <= 48 ? 'Foggy' : code <= 67 ? 'Rain' : code <= 77 ? 'Snow' : 'Showers';
+        renderMobileScreen();
+      })
+      .catch(() => { weatherState.temp = 'UK'; weatherState.condition = 'GMT Local Time'; });
+
+    // Live AI & Data News (Hacker News Algolia API)
+    const aiNewsState = [{ title: 'Loading latest AI & ML headlines...', meta: 'Hacker News · Live' }];
+    fetch('https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20%22machine%20learning%22&tags=story&hitsPerPage=3')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.hits || !d.hits.length) return;
+        aiNewsState.length = 0;
+        d.hits.forEach(h => aiNewsState.push({ title: (h.title || 'AI Update').slice(0, 48), meta: `${h.points || 0} pts · Hacker News` }));
+        renderMobileScreen();
+      })
+      .catch(() => {
+        aiNewsState.length = 0;
+        aiNewsState.push(
+          { title: 'Open-weight reasoning models gain traction', meta: 'AI Digest' },
+          { title: 'Python & SQL remain top data science skills', meta: 'Data Digest' },
+          { title: 'Lightweight local LLMs enter production', meta: 'ML Digest' }
+        );
+      });
+
+    // Playable Graph Game ("Connect Nodes 1 → 5")
+    const graphGame = {
+      nodes: [], next: 1, startTime: null, lastTime: null, bestTime: null,
+      reset() {
+        const coords = [{ x: 110, y: 155 }, { x: 245, y: 115 }, { x: 380, y: 240 }, { x: 515, y: 145 }, { x: 280, y: 310 }];
+        for (let i = coords.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [coords[i], coords[j]] = [coords[j], coords[i]];
+        }
+        this.nodes = coords.map((c, idx) => ({ id: idx + 1, x: c.x, y: c.y, hit: false }));
+        this.next = 1; this.startTime = null;
+      },
+      tap(px, py) {
+        for (const n of this.nodes) {
+          if (Math.hypot(px - n.x, py - n.y) <= 36 && n.id === this.next) {
+            if (this.next === 1) this.startTime = performance.now();
+            n.hit = true; this.next += 1;
+            if (this.next > 5) {
+              const sec = ((performance.now() - this.startTime) / 1000).toFixed(2);
+              this.lastTime = sec;
+              if (!this.bestTime || Number(sec) < Number(this.bestTime)) this.bestTime = sec;
+              setTimeout(() => this.reset(), 900);
+            }
+            return true;
+          }
+        }
+        return false;
+      }
+    };
+    graphGame.reset();
+
+    // Skills with inline SVG symbols
+    const SKILLS = [
+      {
+        name: 'Python', sub: 'NumPy · Pandas · SciPy',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2c-2.8 0-4.5 1.2-4.5 3.4V8h4.7v1H6.1C3.9 9 2.5 10.6 2.5 13c0 2.5 1.4 4 3.6 4H8v-2.4c0-2.1 1.7-3.6 3.9-3.6h4.4c1.6 0 2.9-1.2 2.9-2.8V5.4C19.2 3.2 16.9 2 12 2zm-2 2.2a.9.9 0 110 1.8.9.9 0 010-1.8z" fill="#3776AB"/><path d="M12 22c2.8 0 4.5-1.2 4.5-3.4V16h-4.7v-1h6.1c2.2 0 3.6-1.6 3.6-4 0-2.5-1.4-4-3.6-4H16v2.4c0 2.1-1.7 3.6-3.9 3.6H7.7c-1.6 0-2.9 1.2-2.9 2.8v2.8C4.8 20.8 7.1 22 12 22zm2-2.2a.9.9 0 110-1.8.9.9 0 010 1.8z" fill="#FFD43B"/></svg>`
+      },
+      {
+        name: 'SQL', sub: 'Queries · Joins · CTEs',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>`
+      },
+      {
+        name: 'Power BI', sub: 'DAX · MI Dashboards',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#F2C811"><rect x="4" y="13" width="4" height="8" rx="1"/><rect x="10" y="9" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="17" rx="1"/></svg>`
+      },
+      {
+        name: 'Tableau', sub: 'Visual Analytics',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" stroke="#E97627" stroke-width="2" stroke-linecap="round"><path d="M12 3v6M9 6h6M12 15v6M9 18h6M3 12h6M6 9v6M15 12h6M18 9v6M12 10.5v3M10.5 12h3"/></svg>`
+      },
+      {
+        name: 'scikit-learn', sub: 'Clustering · ML Models',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="16" r="2"/><path d="M7.5 16.5L11 7.8M13 7.8l4 6.5M8 17.5l8-1"/></svg>`
+      },
+      {
+        name: 'Streamlit', sub: 'Interactive ML Apps',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 5l9 12h-5.5L12 11.5 8.5 17H3L12 5z"/></svg>`
+      },
+      {
+        name: 'Excel & VBA', sub: 'Reconciliation · Macros',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/></svg>`
+      },
+      {
+        name: 'Git & GitHub', sub: 'Version Control',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8M18 8c0 5-12 3-12 8"/></svg>`
+      },
+      {
+        name: 'Docker', sub: 'Learning · Containers',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#2496ED"><rect x="4" y="10" width="3" height="3"/><rect x="8" y="10" width="3" height="3"/><rect x="12" y="10" width="3" height="3"/><rect x="8" y="6" width="3" height="3"/><path d="M2 14h18c-.5 3.5-3.2 6-8.5 6C6.5 20 3.2 17.8 2 14z"/></svg>`
+      },
+      {
+        name: 'Snowflake', sub: 'Learning · Cloud DW',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#29B5E8" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg>`
+      },
+      {
+        name: 'Dynamics 365', sub: 'CRM · SharePoint',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M5 3l14 6-6 3-8-3V3zm8 9l6-3v8l-14 4v-8l8 3z"/></svg>`
+      },
+      {
+        name: 'MATLAB', sub: 'RF · 3D Simulation',
+        svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M3 16l5-6 4 3 4-8 5 11H3z"/></svg>`
+      }
+    ];
+    document.getElementById('skills-grid').innerHTML = SKILLS.map(s => `
+      <div class="card skill-tile">
+        <div class="skill-icon">${s.svg}</div>
+        <div>
+          <div class="skill-name">${s.name}</div>
+          <div class="skill-sub">${s.sub}</div>
+        </div>
+      </div>
+    `).join('');
 
     const CERTIFICATIONS = [
       { title: 'Data Analytics Job Simulation', issuer: 'Deloitte Australia (Forage)', date: 'Jul 2025', note: 'Code: dp6j7LGknaMFpM3it', link: '' },
@@ -646,7 +804,7 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
       document.getElementById('blog-index').style.display = 'block';
     }
 
-    // Instant Hash Router (separate page views inside one file)
+    // Instant Hash Router
     function route() {
       const hash = (location.hash || '#home').replace('#', '');
       const valid = ['home', 'projects', 'blog'].includes(hash) ? hash : 'home';
@@ -678,6 +836,43 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
+    // Slide Controls
+    function setSlide(i) {
+      activeSlide = i;
+      document.querySelectorAll('.dot-btn').forEach((d, idx) => d.classList.toggle('active', idx === i));
+      document.getElementById('slide-label').textContent = SLIDE_NAMES[i];
+      renderMobileScreen();
+    }
+    document.querySelectorAll('.dot-btn').forEach(btn => btn.addEventListener('click', () => setSlide(Number(btn.dataset.slide))));
+    document.getElementById('play-toggle').addEventListener('click', (e) => {
+      isPlaying = !isPlaying;
+      e.currentTarget.textContent = isPlaying ? '❚❚' : '▶';
+    });
+    slideTimer = setInterval(() => { if (isPlaying) setSlide((activeSlide + 1) % 4); }, 5500);
+
+    // Mobile OLED Card
+    function renderMobileScreen() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      const el = document.getElementById('mobile-screen');
+      if (!el) return;
+      if (activeSlide === 0) {
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#e879f9;">● LIVE · ${weatherState.city.toUpperCase()}</div><div style="font-size:38px;font-weight:700;margin:8px 0 2px;letter-spacing:-0.02em;">${timeStr}</div><div style="font-size:13px;color:#94a3b8;">${dateStr} · ${weatherState.temp} ${weatherState.condition}</div>`;
+      } else if (activeSlide === 1) {
+        const items = aiNewsState.map(n => `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-size:12.5px;color:#f1f5f9;">${n.title}<div style="font-size:10px;color:#93c5fd;">${n.meta}</div></div>`).join('');
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#60a5fa;">● LIVE AI &amp; DATA NEWS</div>${items}`;
+      } else if (activeSlide === 2) {
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#e879f9;">FLYRANK AI</div><div style="font-size:24px;font-weight:700;margin:8px 0 2px;">ML Intern</div><div style="font-size:13px;color:#94a3b8;">Builder Ladder: Curious → Shipper</div>`;
+      } else {
+        const status = graphGame.lastTime ? `Last: ${graphGame.lastTime}s · Best: ${graphGame.bestTime}s` : 'Tap nodes in order 1 → 5';
+        const btns = graphGame.nodes.map(n => `<button type="button" onclick="graphGame.tap(${n.x},${n.y});renderMobileScreen();" style="padding:10px 15px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);font-weight:700;cursor:pointer;background:${n.hit ? '#7c3aed' : (n.id === graphGame.next ? '#3b82f6' : '#0f172a')};color:#ffffff;">${n.id}</button>`).join('');
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#c084fc;">GRAPH GAME · CONNECT 1 → 5</div><div style="font-size:12px;color:#94a3b8;margin:6px 0 12px;">${status}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>`;
+      }
+    }
+    setInterval(renderMobileScreen, 1000);
+    renderMobileScreen();
+
     // Scroll Progress Bar
     const bar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
@@ -687,7 +882,7 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Lazy-load Three.js 3D Laptop ONLY on desktop (>= 1024px) so mobile stays ultra-fast
+    // Lazy-load Three.js Lenovo Legion Pro RGB 3D Laptop ONLY on desktop (>= 1024px)
     if (window.innerWidth >= 1024) {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
@@ -699,41 +894,191 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
     function initDesktopLaptop() {
       const canvas = document.getElementById('bg-3d');
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 1.2, 11.5);
+      const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 1.35, 9.6);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-      const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(8, 12, 10); scene.add(key);
-      const rim = new THREE.DirectionalLight(0x10b981, 0.6); rim.position.set(-8, 4, -6); scene.add(rim);
+      // Studio lighting + purple/pink/blue RGB rim glow
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(8, 12, 10); scene.add(key);
+      const pinkRim = new THREE.DirectionalLight(0xec4899, 0.9); pinkRim.position.set(-7, 5, -5); scene.add(pinkRim);
+      const purpleRim = new THREE.DirectionalLight(0x7c3aed, 0.9); purpleRim.position.set(6, 2, -6); scene.add(purpleRim);
 
       const laptop = new THREE.Group();
       scene.add(laptop);
 
-      const alu = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.78, roughness: 0.24 });
-      const dark = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.55 });
-      laptop.add(new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 3.1), alu));
-      const kb = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.04, 1.45), dark); kb.position.set(0, 0.1, -0.35); laptop.add(kb);
-      const tp = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.025, 0.78), alu); tp.position.set(0, 0.095, 0.85); laptop.add(tp);
+      const matteBlack = new THREE.MeshStandardMaterial({ color: 0x0e1015, metalness: 0.65, roughness: 0.34 });
+      const darkDeck = new THREE.MeshStandardMaterial({ color: 0x080a0f, metalness: 0.45, roughness: 0.45 });
 
-      const lidPivot = new THREE.Group(); lidPivot.position.set(0, 0.09, -1.5); laptop.add(lidPivot);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.95, 0.12), alu); lid.position.set(0, 1.475, 0); lidPivot.add(lid);
+      // Main chassis base
+      laptop.add(new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.2, 3.4), matteBlack));
 
-      const sc = document.createElement('canvas'); sc.width = 512; sc.height = 320;
+      // Signature rear Legion thermal shelf hump
+      const hump = new THREE.Mesh(new THREE.BoxGeometry(5.26, 0.22, 0.62), matteBlack);
+      hump.position.set(0, 0.01, -1.96);
+      laptop.add(hump);
+
+      // RGB exhaust vent rim strip (purple-to-pink gradient texture)
+      const ventCanvas = document.createElement('canvas'); ventCanvas.width = 512; ventCanvas.height = 64;
+      const vctx = ventCanvas.getContext('2d');
+      const vgrad = vctx.createLinearGradient(0, 0, 512, 0);
+      vgrad.addColorStop(0, '#6366f1'); vgrad.addColorStop(0.5, '#a855f7'); vgrad.addColorStop(1, '#ec4899');
+      vctx.fillStyle = '#050608'; vctx.fillRect(0, 0, 512, 64);
+      vctx.strokeStyle = vgrad; vctx.lineWidth = 10; vctx.strokeRect(10, 10, 190, 44); vctx.strokeRect(312, 10, 190, 44);
+      vctx.fillStyle = '#e2e8f0'; vctx.font = '700 22px Inter, sans-serif'; vctx.fillText('Lenovo', 218, 40);
+      const ventStrip = new THREE.Mesh(new THREE.PlaneGeometry(5.1, 0.22), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(ventCanvas) }));
+      ventStrip.position.set(0, 0.01, -2.28);
+      ventStrip.rotation.y = Math.PI;
+      laptop.add(ventStrip);
+
+      // Side RGB edge accents
+      const sidePorts = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 0.14), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      sidePorts.position.set(-2.66, 0.01, 0.2); laptop.add(sidePorts);
+
+      // RGB Backlit Keyboard texture
+      const kbCanvas = document.createElement('canvas'); kbCanvas.width = 512; kbCanvas.height = 200;
+      const kctx = kbCanvas.getContext('2d');
+      kctx.fillStyle = '#050608'; kctx.fillRect(0, 0, 512, 200);
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 14; c++) {
+          const hue = 210 + (c / 14) * 115; // blue -> purple -> pink
+          kctx.fillStyle = `hsl(${hue}, 90%, 60%)`;
+          kctx.fillRect(14 + c * 35, 16 + r * 35, 29, 28);
+          kctx.fillStyle = '#0b0d13';
+          kctx.fillRect(16 + c * 35, 18 + r * 35, 25, 24);
+        }
+      }
+      const kb = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 1.55), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(kbCanvas) }));
+      kb.rotation.x = -Math.PI / 2;
+      kb.position.set(0, 0.105, -0.35);
+      laptop.add(kb);
+
+      // Off-center trackpad
+      const tp = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.015, 0.8), darkDeck);
+      tp.position.set(-0.22, 0.105, 0.96); laptop.add(tp);
+
+      // Lid hinge pivot
+      const pivot = new THREE.Group();
+      pivot.position.set(0, 0.1, -1.62);
+      laptop.add(pivot);
+
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(5.3, 3.3, 0.11), matteBlack);
+      lid.position.set(0, 1.65, 0);
+      pivot.add(lid);
+
+      // Glowing purple-to-pink LEGION wordmark on the back of the lid
+      const logoCanvas = document.createElement('canvas'); logoCanvas.width = 512; logoCanvas.height = 160;
+      const lctx = logoCanvas.getContext('2d');
+      lctx.clearRect(0, 0, 512, 160);
+      const lgrad = lctx.createLinearGradient(80, 0, 432, 0);
+      lgrad.addColorStop(0, '#9333ea'); lgrad.addColorStop(0.55, '#c026d3'); lgrad.addColorStop(1, '#f43f5e');
+      lctx.fillStyle = lgrad; lctx.font = '800 84px Inter, sans-serif'; lctx.textAlign = 'center';
+      lctx.fillText('LEGION', 256, 108);
+      const lidLogo = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.6, 0.8),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(logoCanvas), transparent: true })
+      );
+      lidLogo.position.set(0, 1.68, -0.06);
+      lidLogo.rotation.y = Math.PI;
+      pivot.add(lidLogo);
+
+      // Live Interactive OLED Screen
+      const sc = document.createElement('canvas'); sc.width = 640; sc.height = 400;
       const ctx = sc.getContext('2d');
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 320);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(24, 24, 464, 34);
-      ctx.fillStyle = '#10b981'; ctx.fillRect(36, 36, 90, 10);
-      [90, 140, 115, 185, 160, 210, 175].forEach((h, i) => {
-        ctx.fillStyle = i === 5 ? '#10b981' : '#38bdf8';
-        ctx.fillRect(46 + i * 62, 260 - h, 42, h);
+      const tex = new THREE.CanvasTexture(sc);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 3.04), new THREE.MeshBasicMaterial({ map: tex }));
+      screen.position.set(0, 1.65, 0.062);
+      pivot.add(screen);
+
+      function drawScreen() {
+        ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, 640, 400);
+        ctx.fillStyle = '#0b1020'; ctx.fillRect(0, 0, 640, 36);
+        ['#3b82f6', '#a855f7', '#ec4899'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(22 + i * 18, 18, 5, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 13px monospace'; ctx.fillText('charran.dev — live workspace', 86, 22);
+
+        if (activeSlide === 0) {
+          const now = new Date();
+          const t = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          const d = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+          ctx.fillStyle = '#e879f9'; ctx.font = '600 16px monospace'; ctx.fillText(`● LIVE · ${weatherState.city.toUpperCase()}`, 44, 96);
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 88px Inter, sans-serif'; ctx.fillText(t, 44, 200);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '500 22px Inter, sans-serif'; ctx.fillText(d, 44, 244);
+          ctx.fillStyle = '#0b1020'; ctx.fillRect(44, 278, 552, 76);
+          ctx.strokeStyle = 'rgba(168,85,247,0.45)'; ctx.lineWidth = 1.5; ctx.strokeRect(44, 278, 552, 76);
+          ctx.fillStyle = '#60a5fa'; ctx.font = '700 32px Inter, sans-serif'; ctx.fillText(weatherState.temp, 68, 327);
+          ctx.fillStyle = '#f1f5f9'; ctx.font = '500 22px Inter, sans-serif'; ctx.fillText(weatherState.condition, 168, 324);
+        } else if (activeSlide === 1) {
+          ctx.fillStyle = '#60a5fa'; ctx.font = '600 16px monospace'; ctx.fillText('● LIVE AI & DATA SCIENCE NEWS', 44, 86);
+          aiNewsState.slice(0, 3).forEach((item, i) => {
+            const y = 118 + i * 86;
+            ctx.fillStyle = '#0b1020'; ctx.fillRect(44, y, 552, 70);
+            ctx.strokeStyle = 'rgba(96,165,250,0.35)'; ctx.strokeRect(44, y, 552, 70);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '600 19px Inter, sans-serif'; ctx.fillText(item.title, 62, y + 32);
+            ctx.fillStyle = '#c084fc'; ctx.font = '500 13px monospace'; ctx.fillText(item.meta, 62, y + 54);
+          });
+        } else if (activeSlide === 2) {
+          ctx.fillStyle = '#e879f9'; ctx.font = '600 16px monospace'; ctx.fillText('FLYRANK AI · INTERNSHIP TRACK', 44, 96);
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 46px Inter, sans-serif'; ctx.fillText('Machine Learning Intern', 44, 156);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '500 20px Inter, sans-serif'; ctx.fillText('Builder Ladder Progression', 44, 212);
+          ['Curious', 'Tinkerer', 'Builder', 'Shipper'].forEach((lvl, i) => {
+            ctx.fillStyle = i === 0 ? '#7c3aed' : '#0b1020';
+            ctx.fillRect(44 + i * 140, 240, 128, 54);
+            ctx.strokeStyle = i === 0 ? '#e879f9' : '#334155';
+            ctx.strokeRect(44 + i * 140, 240, 128, 54);
+            ctx.fillStyle = i === 0 ? '#ffffff' : '#cbd5e1';
+            ctx.font = '700 16px Inter, sans-serif'; ctx.fillText(lvl, 72 + i * 140, 273);
+          });
+        } else {
+          ctx.fillStyle = '#c084fc'; ctx.font = '600 15px monospace'; ctx.fillText('GRAPH GAME · CLICK NODES 1 → 5', 44, 72);
+          if (graphGame.bestTime) {
+            ctx.fillStyle = '#60a5fa'; ctx.font = '600 14px monospace'; ctx.fillText(`BEST: ${graphGame.bestTime}s`, 490, 72);
+          }
+          ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 4;
+          const orderedHit = graphGame.nodes.filter(n => n.hit).sort((a, b) => a.id - b.id);
+          if (orderedHit.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(orderedHit[0].x, orderedHit[0].y);
+            for (let i = 1; i < orderedHit.length; i++) ctx.lineTo(orderedHit[i].x, orderedHit[i].y);
+            ctx.stroke();
+          }
+          graphGame.nodes.forEach(n => {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 26, 0, Math.PI * 2);
+            ctx.fillStyle = n.hit ? '#7c3aed' : (n.id === graphGame.next ? '#3b82f6' : '#0f172a');
+            ctx.fill();
+            ctx.strokeStyle = n.hit ? '#e879f9' : '#64748b';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 22px Inter, sans-serif';
+            ctx.fillText(String(n.id), n.x - 7, n.y + 8);
+          });
+          ctx.fillStyle = '#94a3b8'; ctx.font = '500 14px monospace';
+          ctx.fillText(graphGame.next > 5 ? `Connected in ${graphGame.lastTime}s! Resetting...` : `Next node: ${graphGame.next}`, 44, 372);
+        }
+        tex.needsUpdate = true;
+      }
+
+      setInterval(drawScreen, 1000);
+      drawScreen();
+
+      // Raycaster so you can click Graph Game nodes directly on the 3D screen
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      canvas.addEventListener('click', (e) => {
+        if (activeSlide !== 3) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObject(screen);
+        if (hits.length && hits[0].uv) {
+          if (graphGame.tap(hits[0].uv.x * sc.width, (1 - hits[0].uv.y) * sc.height)) drawScreen();
+        }
       });
-      const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.25, 2.65), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc) }));
-      screen.position.set(0, 1.475, 0.068);
-      lidPivot.add(screen);
 
       let sp = 0, targetP = 0, mx = 0, my = 0;
       window.addEventListener('scroll', () => {
@@ -746,12 +1091,12 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
       (function animate() {
         requestAnimationFrame(animate);
         sp += (targetP - sp) * 0.06;
-        laptop.position.x = THREE.MathUtils.lerp(3.1, -1.8, Math.min(1, sp * 1.4));
-        laptop.position.y = THREE.MathUtils.lerp(-0.4, 0.1, sp) + Math.sin(Date.now() * 0.0012) * 0.08;
-        laptop.position.z = THREE.MathUtils.lerp(0, -3.2, sp);
-        laptop.rotation.y = THREE.MathUtils.lerp(-0.42, 0.35, sp) + mx * 0.12;
-        laptop.rotation.x = THREE.MathUtils.lerp(0.18, 0.08, sp) - my * 0.08;
-        lidPivot.rotation.x = THREE.MathUtils.lerp(-0.32, -0.18, sp);
+        laptop.position.x = THREE.MathUtils.lerp(2.75, -1.6, Math.min(1, sp * 1.4));
+        laptop.position.y = THREE.MathUtils.lerp(-0.85, 0.05, sp) + Math.sin(Date.now() * 0.0012) * 0.06;
+        laptop.position.z = THREE.MathUtils.lerp(0, -3.4, sp);
+        laptop.rotation.y = THREE.MathUtils.lerp(-0.48, 2.55, sp) + mx * 0.14;
+        laptop.rotation.x = THREE.MathUtils.lerp(0.22, 0.14, sp) - my * 0.08;
+        pivot.rotation.x = THREE.MathUtils.lerp(-0.24, -0.35, sp);
         renderer.render(scene, camera);
       })();
     }
