@@ -66,6 +66,8 @@
           'Built a 4-tab Streamlit analytics app on the 2020 US e-commerce dataset (3,312 rows) comparing 5 spectral affinity methods (Nearest Neighbors, RBF, Precomputed, Cosine, Manhattan) with @st.cache_data caching, polar radar profiles, Silhouette/Davies-Bouldin/Calinski-Harabasz validation (0.883 Silhouette), Folium US state mapping, and a clustered CSV export for Power BI DAX dashboards.',
         tags: ['Spectral Clustering', '5 Affinity Methods', 'Streamlit', 'Folium', 'Power BI'],
         highlight: '0.883 Silhouette',
+        link: 'https://github.com/Charranm/sphlablablah',
+        linkLabel: 'View Code on GitHub ↗',
       },
       {
         title: 'Forensic Data Classification & Fraud Risk Simulation',
@@ -104,7 +106,7 @@
       document.getElementById('project-filters').innerHTML = categories.map(cat => `
         <button type="button" onclick="setCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-mono border transition-all ${cat === activeCategory ? 'bg-slate-900 text-white border-slate-900' : 'bg-white/75 border-slate-300/80 text-slate-600 hover:border-emerald-500/40'}">${cat}</button>
       `).join('');
-    }
+}
     function setCategory(cat) { activeCategory = cat; renderFilters(); renderProjects(); }
 
     function renderProjects() {
@@ -123,7 +125,7 @@
             <div class="flex flex-wrap gap-1.5">
               ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-200/80 text-slate-700">${t}</span>`).join('')}
             </div>
-            ${p.link ? `<div class="mt-4 pt-3 border-t border-slate-200"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-700 hover:underline">Read Published Paper (PDF) ↗</a></div>` : ''}
+            ${p.link ? `<div class="mt-4 pt-3 border-t border-slate-200"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-700 hover:underline">${p.linkLabel || 'Read Published Paper (PDF) ↗'}</a></div>` : ''}
           </div>
         </div>
       `).join('');
