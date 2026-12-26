@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — charran.dev | Charran Mohanraj</title>
+  <title>Projects — charran.dev | Charran Mohanraj</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
-          colors: { slatebg: { dark: '#03060c', card: '#0a101a', light: '#f5f7fa' } },
+          colors: { surface: '#f4f6f9' },
         },
       },
     };
@@ -22,209 +21,116 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-    .glass-card { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-    .prose-custom code:not(pre code) { font-family: 'JetBrains Mono', monospace; font-size: 0.875em; padding: 0.15rem 0.4rem; border-radius: 0.375rem; background: rgba(16,185,129,0.12); color: #34d399; }
-    html:not(.dark) .prose-custom code:not(pre code) { color: #047857; }
+    .glass-card { background: rgba(255,255,255,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(15,23,42,0.08); box-shadow: 0 10px 30px -12px rgba(15,23,42,0.08); }
   </style>
 </head>
-<body class="bg-slatebg-light text-slate-900 dark:bg-slatebg-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+<body class="bg-surface text-slate-900 font-sans antialiased">
   <canvas id="bg-3d" aria-hidden="true"></canvas>
+  <div class="fixed top-[-10%] right-[5%] w-[45vw] h-[45vw] rounded-full bg-emerald-200/35 blur-[110px] pointer-events-none z-0"></div>
 
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/70 dark:border-white/[0.07] bg-white/70 dark:bg-[#03060c]/70 glass-card">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-mono font-semibold text-sm sm:text-base flex items-center gap-2 text-slate-900 dark:text-white">
+      <a href="index.html" class="font-mono font-semibold text-sm sm:text-base flex items-center gap-2 text-slate-900">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
         <span>charran.dev</span>
       </a>
-      <nav class="flex items-center gap-1 sm:gap-1.5">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Home</a>
-        <a href="projects.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Projects</a>
-        <a href="blog.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10">Blog</a>
-        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="ml-1.5 p-2 rounded-lg border border-slate-300/80 dark:border-white/[0.1] bg-white/60 dark:bg-white/[0.04]">
-          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-        </button>
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">Home</a>
+        <a href="projects.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-500/10">Projects</a>
+        <a href="blog.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">Blog</a>
       </nav>
     </div>
   </header>
 
-  <main id="blog-index" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-24">
-    <a href="index.html" class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 hover:text-emerald-500 mb-6">← Back to Home</a>
-    <p class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">// technical writing</p>
-    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-10">Blog &amp; Case Studies</h1>
-    <div id="blog-list" class="grid grid-cols-1 gap-4"></div>
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-24">
+    <a href="index.html" class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 hover:text-emerald-700 mb-6">← Back to Home</a>
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-2">// selected work</p>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Projects &amp; Research</h1>
+      </div>
+      <div id="project-filters" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
   </main>
 
-  <article id="article-reader" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24">
-    <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 font-mono text-xs text-slate-500 hover:text-emerald-500 mb-8">← All Articles</button>
-    <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0a101a]/80 glass-card p-6 sm:p-10">
-      <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 mb-3"></div>
-      <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4"></h1>
-      <div id="article-tags" class="flex flex-wrap gap-2 mb-8"></div>
-      <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
-    </div>
-  </article>
-
   <script>
-    const POSTS = [
+    const PROJECTS = [
       {
-        id: 'joining-flyrank-ml-internship',
-        date: 'Dec 2026',
-        readTime: '3 min read',
-        title: 'Joining FlyRank AI — Machine Learning Internship & Builder Ladder',
-        excerpt: 'Starting my remote Machine Learning Internship at FlyRank AI at the Curious tier on the Builder Ladder, focusing on applied ML, AI fluency, and open portfolio building.',
-        tags: ['FlyRank AI', 'Machine Learning', 'Builder Ladder'],
-        content: [
-          { type: 'p', text: 'I have officially joined the <strong>FlyRank AI Machine Learning Internship</strong> (remote, self-paced cohort), focused on applied ML engineering and building transparent, portfolio-ready work.' },
-          { type: 'h2', text: 'Builder Ladder Starting Level: Curious' },
-          { type: 'p', text: 'The program tracks growth across four stages: <code>Curious</code> → <code>Tinkerer</code> → <code>Builder</code> → <code>Shipper</code>. I logged my starting baseline as <strong>Curious</strong> to establish a clear before/after signal for mentors and peers as I move through the ML and AI Fluency tracks.' },
-          { type: 'h2', text: 'First-Week Onboarding Milestones' },
-          { type: 'p', text: 'Completing the internship portal and Anthropic Academy overviews, reaffirming responsible AI-assisted work and community privacy standards, syncing the live events calendar, and linking my portfolio, GitHub, and CV.' },
-          { type: 'p', text: '<a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-mono text-xs transition-colors">Visit flyrank.ai →</a>' },
-        ],
+        title: 'US E-Commerce Spectral Clustering Dashboard',
+        category: 'ML & AI',
+        meta: 'Python · Streamlit · Power BI',
+        description:
+          'Built a 4-tab Streamlit analytics app on the 2020 US e-commerce dataset (3,312 rows) comparing 5 spectral affinity methods (Nearest Neighbors, RBF, Precomputed, Cosine, Manhattan) with @st.cache_data caching, polar radar profiles, Silhouette/Davies-Bouldin/Calinski-Harabasz validation (0.883 Silhouette), Folium US state mapping, and a clustered CSV export for Power BI DAX dashboards.',
+        tags: ['Spectral Clustering', '5 Affinity Methods', 'Streamlit', 'Folium', 'Power BI'],
+        highlight: '0.883 Silhouette',
       },
       {
-        id: 'spectral-clustering-customer-risk',
-        date: 'Dec 2026',
-        readTime: '7 min read',
-        title: 'Benchmarking 5 Spectral Clustering Kernels in Streamlit',
-        excerpt: 'How I built a cached multi-affinity Spectral Clustering engine comparing Nearest Neighbors, RBF, Precomputed, Cosine, and Manhattan kernels with Plotly radar charts and Folium US state mapping.',
-        tags: ['Python', 'Streamlit', 'Clustering'],
-        content: [
-          { type: 'p', text: 'Centroid-based algorithms like K-Means assume spherical clusters. For non-linear customer purchasing behaviour, I built a 4-tab Streamlit application comparing five spectral affinity matrices side by side: <code>nearest_neighbors</code>, <code>rbf</code>, <code>precomputed</code>, <code>cosine</code>, and <code>manhattan</code>.' },
-          { type: 'h2', text: 'Cached Multi-Affinity Spectral Clustering Runner' },
-          { type: 'code', lang: 'python', code: `@st.cache_data
-def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10):
-    X_input = np.nan_to_num(X_input, nan=0.0, posinf=0.0, neginf=0.0)
-    n_clusters = min(n_clusters, X_input.shape[0])
-
-    if method == "precomputed":
-        affinity_matrix = X_input
-    elif method == "rbf":
-        affinity_matrix = rbf_kernel(X_input, gamma=gamma)
-    elif method == "nearest_neighbors":
-        affinity_matrix = kneighbors_graph(
-            X_input, n_neighbors=min(neighbors, X_input.shape[0] - 1), include_self=True
-        ).toarray()
-    elif method == "cosine":
-        affinity_matrix = cosine_similarity(X_input)
-    elif method == "manhattan":
-        from sklearn.metrics import pairwise_distances
-        affinity_matrix = np.exp(-pairwise_distances(X_input, metric="manhattan"))
-    else:
-        raise ValueError(f"Unknown method '{method}'")
-
-    affinity_matrix = np.nan_to_num(affinity_matrix, nan=0.0, posinf=0.0, neginf=0.0)
-    affinity_matrix[affinity_matrix < 0] = 0
-
-    return SpectralClustering(
-        n_clusters=n_clusters, affinity="precomputed", assign_labels="kmeans", random_state=42
-    ).fit_predict(affinity_matrix)` },
-          { type: 'p', text: 'Every run evaluates Silhouette (peaking at <strong>0.883</strong>), Davies–Bouldin, and Calinski–Harabasz scores, renders polar radar profiles, and exports <code>US_Ecommerce_Clustered.csv</code> directly for Power BI.' },
-        ],
+        title: 'Forensic Data Classification & Fraud Risk Simulation',
+        category: 'BI & Data',
+        meta: 'Deloitte Australia / Forage',
+        description:
+          'Completed a forensic technology simulation detecting anomalous invoicing, classifying transaction risk, cross-referencing entity relationships, and delivering an interactive Tableau executive dashboard to communicate compliance exposures.',
+        tags: ['Fraud Detection', 'Risk Classification', 'Tableau', 'Excel'],
+        highlight: 'Compliance & Risk',
       },
       {
-        id: 'audit-ready-mi-reporting',
-        date: 'Nov 2026',
-        readTime: '5 min read',
-        title: 'Building Audit-Ready MI Reporting in Regulated Financial Services',
-        excerpt: 'A practical workflow connecting Dynamics 365, SharePoint, Excel VBA reconciliation, and Power BI DAX so client files and dashboards always tell the same story.',
-        tags: ['Power BI', 'Dynamics 365', 'Operations'],
-        content: [
-          { type: 'p', text: 'In regulated financial services, management information is only useful if every number reconciles back to an auditable client case file.' },
-          { type: 'h2', text: '1. Single Source of Truth' },
-          { type: 'p', text: 'Client records and case histories live in <code>Dynamics 365</code> and <code>SharePoint</code>, flagging missing items directly inside tracking tables.' },
-          { type: 'h2', text: '2. Reconciliation & DAX Reporting' },
-          { type: 'p', text: 'Scheduled extracts are cleaned in Excel VBA before reaching Power BI DAX dashboards so stakeholders can act with confidence.' },
-        ],
+        title: 'Autonomous UAV-Assisted Wireless Network Communication',
+        category: 'Research',
+        meta: 'Published Research · IJARCCE',
+        description:
+          'Engineered a high-fidelity MATLAB simulation optimizing 3D UAV aerial relay coordinates (altitude, elevation angle, and azimuth) to overcome severe RF attenuation, achieving a 40–50 dBm signal-strength improvement.',
+        tags: ['MATLAB', 'RF Propagation', '3D Optimization', 'IJARCCE'],
+        highlight: '+40–50 dBm Gain',
+        link: 'https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf',
       },
       {
-        id: 'uav-3d-relay-rf-coverage',
-        date: 'Oct 2026',
-        readTime: '4 min read',
-        title: 'Optimising 3D UAV Relay Positions for Disaster-Zone RF Coverage',
-        excerpt: 'Summary of my published IJARCCE research using MATLAB to optimise aerial relay altitude, elevation angle, and azimuth for a 40–50 dBm signal gain.',
-        tags: ['Research', 'MATLAB', 'IJARCCE'],
-        content: [
-          { type: 'p', text: 'This published <strong>IJARCCE</strong> study models an autonomous UAV acting as a dynamic aerial relay node, achieving a validated <strong>40–50 dBm improvement</strong> in received signal strength.' },
-          { type: 'p', text: '<a href="https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-mono text-xs">Read Full Paper on IJARCCE (PDF) →</a>' },
-        ],
+        title: 'Power BI & Regulated Operations MI Suite',
+        category: 'BI & Data',
+        meta: 'Dream Bricks Financial Ltd',
+        description:
+          'Built onboarding visibility and loan documentation tracking dashboards in Power BI backed by Dynamics 365, SharePoint, and Excel data reconciliation workflows for scheduled operational MI reporting.',
+        tags: ['Dynamics 365', 'SharePoint', 'Power BI', 'Excel Reconciliation'],
+        highlight: 'Live Operations',
       },
     ];
 
-    function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-    function renderList() {
-      document.getElementById('blog-list').innerHTML = POSTS.map(p => `
-        <button type="button" onclick="openArticle('${p.id}')" class="text-left group rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/70 dark:bg-[#0a101a]/75 glass-card p-6 hover:border-emerald-500/50 transition-all">
-          <div class="font-mono text-xs text-slate-500 mb-1.5">${p.date} · ${p.readTime}</div>
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-emerald-500">${p.title}</h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.excerpt}</p>
-        </button>
+    const categories = ['All', 'ML & AI', 'BI & Data', 'Research'];
+    let activeCategory = 'All';
+
+    function renderFilters() {
+      document.getElementById('project-filters').innerHTML = categories.map(cat => `
+        <button type="button" onclick="setCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-mono border transition-all ${cat === activeCategory ? 'bg-slate-900 text-white border-slate-900' : 'bg-white/75 border-slate-300/80 text-slate-600 hover:border-emerald-500/40'}">${cat}</button>
       `).join('');
     }
-    function openArticle(id) {
-      const p = POSTS.find(x => x.id === id); if (!p) return;
-      document.getElementById('article-meta').textContent = `${p.date} · ${p.readTime}`;
-      document.getElementById('article-title').textContent = p.title;
-      document.getElementById('article-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-emerald-500/10 text-emerald-500">#${t.toLowerCase()}</span>`).join('');
-      document.getElementById('article-body').innerHTML = p.content.map(b => {
-        if (b.type === 'h2') return `<h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">${b.text}</h2>`;
-        if (b.type === 'p') return `<p>${b.text}</p>`;
-        if (b.type === 'code') return `<div class="rounded-xl bg-slate-950 text-slate-100 overflow-hidden"><div class="px-4 py-2 border-b border-white/[0.08] font-mono text-xs text-slate-400">${b.lang}</div><pre class="p-4 overflow-x-auto font-mono text-xs sm:text-sm"><code>${escapeHtml(b.code)}</code></pre></div>`;
-        return '';
-      }).join('');
-      document.getElementById('blog-index').classList.add('hidden');
-      document.getElementById('article-reader').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function setCategory(cat) { activeCategory = cat; renderFilters(); renderProjects(); }
+
+    function renderProjects() {
+      const filtered = activeCategory === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === activeCategory);
+      document.getElementById('projects-grid').innerHTML = filtered.map(p => `
+        <div class="group rounded-2xl glass-card p-6 flex flex-col justify-between hover:border-emerald-500/40 transition-all hover:-translate-y-0.5">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">${p.meta}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-md font-mono text-[11px] bg-emerald-500/10 text-emerald-700">${p.highlight}</span>
+            </div>
+            <h2 class="text-lg font-semibold text-slate-900 mb-2.5">${p.title}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">${p.description}</p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-200/80 text-slate-700">${t}</span>`).join('')}
+            </div>
+            ${p.link ? `<div class="mt-4 pt-3 border-t border-slate-200"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-700 hover:underline">Read Published Paper (PDF) ↗</a></div>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
-    function closeArticle() {
-      document.getElementById('article-reader').classList.add('hidden');
-      document.getElementById('blog-index').classList.remove('hidden');
-    }
 
-    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-
-    (function initBlog3D() {
-      if (typeof THREE === 'undefined') return;
-      const canvas = document.getElementById('bg-3d');
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.z = 22;
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-      const key = new THREE.DirectionalLight(0x34d399, 2.0); key.position.set(10, 12, 14); scene.add(key);
-      const rim = new THREE.PointLight(0x22d3ee, 2.5, 40); rim.position.set(-10, -6, 8); scene.add(rim);
-
-      const mat = new THREE.MeshStandardMaterial({ color: 0x0b1f1a, metalness: 0.9, roughness: 0.18, emissive: 0x059669, emissiveIntensity: 0.28 });
-      const gem = new THREE.Mesh(new THREE.DodecahedronGeometry(4.2, 0), mat);
-      gem.position.set(8.5, 0.5, -4);
-      scene.add(gem);
-
-      let mx = 0, my = 0, sp = 0;
-      window.addEventListener('mousemove', e => { mx = (e.clientX / window.innerWidth) * 2 - 1; my = -(e.clientY / window.innerHeight) * 2 + 1; });
-      window.addEventListener('scroll', () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        sp = window.scrollY / max;
-      }, { passive: true });
-      window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-
-      (function loop() {
-        requestAnimationFrame(loop);
-        gem.rotation.y += 0.004;
-        gem.rotation.x += ((sp * 1.4 + my * 0.22) - gem.rotation.x) * 0.05;
-        gem.position.x = THREE.MathUtils.lerp(8.5, -7.5, sp);
-        renderer.render(scene, camera);
-      })();
-    })();
-
-    renderList();
+    renderFilters();
+    renderProjects();
   </script>
 </body>
 </html>
