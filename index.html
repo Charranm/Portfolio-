@@ -19,393 +19,381 @@
 
   <style>
     :root {
-      --bg: #f4f6f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --text: #1d1d1f;
+      --muted: #515154;
+      --subtle: #86868b;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
       --accent: #059669;
       --accent-soft: rgba(16, 185, 129, 0.1);
-      --accent-border: rgba(16, 185, 129, 0.25);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(15, 23, 42, 0.08);
-      --card-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
-      --header-bg: rgba(255, 255, 255, 0.8);
-      --pill-bg: rgba(226, 232, 240, 0.75);
-      --pill-text: #334155;
-      --btn-primary-bg: #0f172a;
-      --btn-primary-text: #ffffff;
-      --line: rgba(15, 23, 42, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --pill-bg: #e8e8ed;
+      --pill-dot: #86868b;
+      --line: rgba(0, 0, 0, 0.1);
     }
 
     html.dark {
-      --bg: #05080f;
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --subtle: #94a3b8;
+      --bg: #000000;
+      --bg-soft: #0c0c0e;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --subtle: #86868b;
+      --blue: #2997ff;
+      --blue-hover: #40a3ff;
       --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.12);
-      --accent-border: rgba(52, 211, 153, 0.28);
-      --card-bg: rgba(12, 18, 29, 0.78);
-      --card-border: rgba(255, 255, 255, 0.09);
-      --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-      --header-bg: rgba(5, 8, 15, 0.8);
-      --pill-bg: rgba(255, 255, 255, 0.08);
-      --pill-text: #e2e8f0;
-      --btn-primary-bg: #10b981;
-      --btn-primary-text: #052e16;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --card-bg: rgba(28, 28, 30, 0.78);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --pill-bg: rgba(255, 255, 255, 0.12);
+      --pill-dot: #6e6e73;
       --line: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; transition: background-color 0.25s ease, color 0.25s ease; }
-
-    /* Lightweight CSS ambient glow (no WebGL cost on mobile) */
-    .glow { position: fixed; border-radius: 9999px; filter: blur(95px); pointer-events: none; z-index: 0; }
-    .glow-1 { top: -10%; right: 0; width: 45vw; height: 45vw; background: rgba(16, 185, 129, 0.14); }
-    .glow-2 { bottom: -10%; left: -5%; width: 40vw; height: 40vw; background: rgba(56, 189, 248, 0.14); }
-    html.dark .glow-1 { background: rgba(16, 185, 129, 0.1); }
-    html.dark .glow-2 { background: rgba(56, 189, 248, 0.09); }
-
-    #bg-3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: none; }
-    @media (min-width: 1024px) { #bg-3d { display: block; } }
-
-    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    .narrow { max-width: 820px; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.45; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; transition: background-color 0.25s, color 0.25s; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-    /* Header */
-    header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--card-border); background: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; }
-    nav { display: flex; align-items: center; gap: 4px; }
-    .nav-link { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: background 0.2s, color 0.2s; }
-    .nav-link:hover { color: var(--text); background: var(--pill-bg); }
-    .nav-link.active { color: var(--accent); background: var(--accent-soft); }
-    .theme-btn { margin-left: 6px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); cursor: pointer; }
+    /* Apple-style Floating Pill Header */
+    .header-wrap { position: sticky; top: 14px; z-index: 40; padding: 0 16px; display: flex; justify-content: center; }
+    header {
+      width: 100%; max-width: 980px; height: 52px; padding: 0 10px 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-radius: 999px; border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    html.dark header { background: rgba(28, 28, 30, 0.78); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .nav-group { display: flex; align-items: center; gap: 6px; }
+    .nav-pill-outline {
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--card-border); color: var(--text); background: transparent; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-pill-outline:hover { background: var(--pill-bg); }
+    .nav-pill-outline.active { border-color: var(--text); font-weight: 600; }
+    .nav-pill-blue {
+      padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      background: var(--blue); color: #fff; text-decoration: none; transition: background 0.2s;
+    }
+    .nav-pill-blue:hover { background: var(--blue-hover); }
+    .theme-btn {
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--card-border);
+      background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer;
+    }
     .icon-sun { display: none; }
     html.dark .icon-sun { display: block; }
     html.dark .icon-moon { display: none; }
 
-    /* Scroll progress bar */
-    #scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(to right, #10b981, #2dd4bf); z-index: 50; }
-
-    /* Views (SPA routing for instant, flicker-free subpages) */
-    .view { display: none; padding-bottom: 84px; animation: fadeIn 0.26s ease-out both; }
+    /* Views */
+    .view { display: none; padding-bottom: 84px; animation: fadeIn 0.28s ease-out both; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Reusable Glass Card */
-    .card { background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 16px; padding: 22px; transition: border-color 0.2s, transform 0.2s; }
-    a.card:hover, button.card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    .narrow { max-width: 780px; }
 
-    /* Typography & Layout */
-    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 20px; }
-    .hero { min-height: 82vh; display: grid; grid-template-columns: 1fr; align-items: center; gap: 32px; padding: 48px 0; }
-    @media (min-width: 1024px) { .hero { grid-template-columns: 1.05fr 0.95fr; } }
-    .hero-title { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; background: linear-gradient(135deg, #0f172a 30%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    html.dark .hero-title { background: linear-gradient(135deg, #ffffff 25%, #6ee7b7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-role { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--accent); }
-    .hero-desc { margin-top: 16px; font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.65; }
+    /* Hero Stage (Apple Reference Layout) */
+    .hero-stage { text-align: center; padding: 28px 0 36px; background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%); }
+    .laptop-wrap { position: relative; max-width: 820px; height: 340px; margin: 0 auto 14px; }
+    @media (min-width: 768px) { .laptop-wrap { height: 420px; } }
+    #bg-3d { width: 100%; height: 100%; display: block; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--card-border); transition: opacity 0.2s, border-color 0.2s; }
-    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-glass { background: var(--card-bg); color: var(--text); }
-    .btn-glass:hover { border-color: var(--accent-border); }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .chip { padding: 6px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--muted); text-decoration: none; cursor: pointer; }
-    .chip:hover { border-color: var(--accent-border); color: var(--text); }
+    /* Mobile Fallback Live Screen */
+    .mobile-screen-card {
+      display: none; max-width: 340px; margin: 12px auto 20px; padding: 20px;
+      border-radius: 20px; background: #111827; color: #f8fafc; text-align: left;
+      border: 6px solid #e2e8f0; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    }
+    @media (max-width: 767px) {
+      .laptop-wrap { display: none; }
+      .mobile-screen-card { display: block; }
+    }
 
-    .section { padding: 56px 0; }
-    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
-    .h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; }
-    .h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+    /* Carousel Pill Controls + Play Button */
+    .controls-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 44px; }
+    .dots-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px;
+      border-radius: 999px; background: var(--pill-bg);
+    }
+    .dot-btn {
+      width: 7px; height: 7px; border-radius: 999px; border: none;
+      background: var(--pill-dot); cursor: pointer; transition: width 0.25s, background 0.25s;
+    }
+    .dot-btn.active { width: 32px; background: var(--text); }
+    .play-btn {
+      width: 38px; height: 38px; border-radius: 999px; border: none;
+      background: var(--pill-bg); color: var(--text); display: grid; place-items: center;
+      cursor: pointer; font-size: 13px;
+    }
+
+    /* Big Centered Display Typography */
+    .hero-eyebrow { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; }
+    .hero-title { font-size: clamp(2.4rem, 6.2vw, 4.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; color: var(--text); }
+    .hero-sub { margin: 14px auto 0; max-width: 560px; font-size: 16px; color: var(--muted); }
+    .hero-actions { margin-top: 22px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); }
+    .btn-blue { background: var(--blue); color: #fff; border-color: transparent; }
+    .btn-blue:hover { background: var(--blue-hover); }
+
+    /* Cards & Grids */
+    .section { padding: 52px 0; }
+    .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--subtle); margin-bottom: 6px; }
+    .h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 22px; }
+    .h3 { font-size: 16px; font-weight: 600; color: var(--text); }
+    .muted { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 22px; text-decoration: none; color: inherit; display: block; transition: border-color 0.2s, transform 0.2s; }
+    a.card:hover, button.card:hover { border-color: var(--blue); transform: translateY(-2px); }
 
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 900px) { .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 820px) { .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
-    /* Timeline */
-    .timeline { border-left: 1px solid var(--line); margin-left: 6px; padding-left: 22px; display: flex; flex-direction: column; gap: 24px; }
+    .timeline { border-left: 1px solid var(--line); margin-left: 6px; padding-left: 22px; display: flex; flex-direction: column; gap: 22px; }
     .t-item { position: relative; }
     .t-dot { position: absolute; left: -27px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--subtle); }
-    .t-dot.now { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
+    .t-dot.now { background: var(--blue); box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2); }
     .t-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; align-items: baseline; }
 
-    /* Tags & Filters */
-    .tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; background: var(--pill-bg); color: var(--pill-text); }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--pill-bg); color: var(--text); }
     .tag-accent { background: var(--accent-soft); color: var(--accent); }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-btn { padding: 5px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 12px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--muted); cursor: pointer; }
-    .filter-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
+    .filter-btn { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--muted); cursor: pointer; }
+    .filter-btn.active { background: var(--text); color: var(--bg); border-color: transparent; }
 
-    /* Details / Roadmap */
-    details summary { cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details summary { cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     details summary::-webkit-details-marker { display: none; }
-    .course-list { margin-top: 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
+    .course-list { margin-top: 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
 
-    /* Blog Reader */
-    .code-box { background: #0f172a; color: #e2e8f0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+    .code-box { background: #111827; color: #e2e8f0; border-radius: 12px; overflow: hidden; margin: 16px 0; }
     .code-head { padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .code-box pre { padding: 14px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55; }
     .prose p { margin-bottom: 14px; font-size: 15px; color: var(--muted); line-height: 1.7; }
     .prose h2 { margin: 22px 0 8px; font-size: 20px; font-weight: 700; color: var(--text); }
-    .prose code:not(pre code) { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+    .prose code:not(pre code) { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; padding: 2px 6px; border-radius: 5px; background: var(--pill-bg); color: var(--text); }
 
-    /* Footer & Toast */
-    footer { margin-top: 40px; padding: 32px 0 18px; border-top: 1px solid var(--card-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-    .sub-link { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); text-decoration: none; margin-top: 12px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--blue); text-decoration: none; background: none; border: none; cursor: pointer; margin-bottom: 18px; }
+    .sub-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 500; color: var(--blue); text-decoration: none; margin-top: 12px; }
     .sub-link:hover { text-decoration: underline; }
-    #toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 10px); background: var(--btn-primary-bg); color: var(--btn-primary-text); padding: 10px 18px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
+    footer { margin-top: 40px; padding: 28px 0 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 10px); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 60; }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .back-btn { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--subtle); text-decoration: none; background: none; border: none; cursor: pointer; margin-bottom: 20px; }
-    .back-btn:hover { color: var(--accent); }
-    .muted-sm { font-size: 13px; color: var(--subtle); }
   </style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
-  <canvas id="bg-3d" aria-hidden="true"></canvas>
-  <div id="scroll-progress"></div>
-
-  <!-- SHARED HEADER -->
-  <header>
-    <div class="nav-inner">
-      <a href="#home" class="brand"><span class="dot"></span><span>charran.dev</span></a>
-      <nav>
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
-        <a href="#blog" class="nav-link" data-nav="blog">Blog</a>
+  <!-- APPLE-STYLE FLOATING PILL NAVBAR -->
+  <div class="header-wrap">
+    <header>
+      <a href="#home" class="brand">Charran Mohanraj</a>
+      <nav class="nav-group">
+        <a href="#home" class="nav-pill-outline active" data-nav="home">Home</a>
+        <a href="#projects" class="nav-pill-outline" data-nav="projects">Projects</a>
+        <a href="#blog" class="nav-pill-outline" data-nav="blog">Blog</a>
+        <a href="./Charran_Mohanraj_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-pill-blue">CV</a>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark and light mode">
-          <svg class="icon-sun" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="icon-moon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="icon-sun" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
       </nav>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <!-- ==================== VIEW 1: HOME ==================== -->
-  <section id="view-home" class="view active container">
-    <div class="hero">
-      <div>
-        <div class="badge"><span class="dot" style="width:7px;height:7px;"></span>Liverpool, UK · Open to Relocate &amp; Remote</div>
-        <h1 class="hero-title">Charran Mohanraj</h1>
-        <p class="hero-role">Data Scientist · ML Intern @ FlyRank AI</p>
-        <p class="hero-desc">
-          MSc Data Analytics &amp; AI (University of Liverpool) with hands-on experience in regulated financial services, Python, SQL, Power BI (DAX), and applied machine learning.
+  <section id="view-home" class="view active">
+    <div class="hero-stage">
+      <!-- Interactive 3D Laptop (Desktop) -->
+      <div class="laptop-wrap">
+        <canvas id="bg-3d" aria-label="Interactive 3D laptop showing live time, Liverpool weather, AI news, FlyRank AI internship, and a playable graph game"></canvas>
+      </div>
+
+      <!-- Lightweight Live Screen Card (Mobile) -->
+      <div id="mobile-screen" class="mobile-screen-card"></div>
+
+      <!-- Apple-style Pill Carousel Controls + Play/Pause -->
+      <div class="controls-row">
+        <div class="dots-pill" role="tablist" aria-label="Laptop display slides">
+          <button type="button" class="dot-btn active" data-slide="0" aria-label="Live time and Liverpool weather"></button>
+          <button type="button" class="dot-btn" data-slide="1" aria-label="Live AI and data science news"></button>
+          <button type="button" class="dot-btn" data-slide="2" aria-label="FlyRank AI internship"></button>
+          <button type="button" class="dot-btn" data-slide="3" aria-label="Playable graph game"></button>
+        </div>
+        <button type="button" id="play-toggle" class="play-btn" aria-label="Pause or play automatic slide rotation">❚❚</button>
+      </div>
+
+      <!-- Centered Reference-Style Typography -->
+      <div class="container">
+        <div class="hero-eyebrow">Data Science &amp; Applied AI</div>
+        <h1 class="hero-title">Data meets clarity.<br />Built for impact.</h1>
+        <p class="hero-sub">
+          MSc Data Analytics &amp; AI (University of Liverpool) · ML Intern at FlyRank AI · Turning regulated financial data into models and clear decisions.
         </p>
-        <div class="btn-row">
-          <a href="#projects" class="btn btn-primary">Explore Projects →</a>
-          <a href="#blog" class="btn btn-glass">Read Blog</a>
-          <a href="./Charran_Mohanraj_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass mono" style="font-size:13px;">View / Download CV</a>
-        </div>
-        <div class="chip-row">
-          <button type="button" class="chip" onclick="copyEmail()">vimalmohanraj72@gmail.com</button>
-          <a href="https://www.linkedin.com/in/charran-mohanraj-868390220/" target="_blank" rel="noopener noreferrer" class="chip">LinkedIn ↗</a>
-        </div>
-      </div>
-      <div></div>
-    </div>
-
-    <!-- Recruiter Quick-Scan Strip -->
-    <div class="grid-4" style="margin-bottom:24px;">
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom:4px;">Domain</div>
-        <div class="h3">Financial Services</div>
-        <div class="muted-sm" style="font-size:12px;">Regulated Data &amp; MI</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom:4px;">Core Stack</div>
-        <div class="h3">Python · SQL · BI</div>
-        <div class="muted-sm" style="font-size:12px;">Power BI (DAX), Tableau, VBA</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom:4px;">Credentials</div>
-        <div class="h3">MSc · Cloud Certified</div>
-        <div class="muted-sm" style="font-size:12px;">Published Author (IJARCCE)</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow" style="margin-bottom:4px;">Availability</div>
-        <div class="h3">Full-Time Ready</div>
-        <div class="muted-sm" style="font-size:12px;">UK · Remote or Relocate</div>
-      </div>
-    </div>
-
-    <!-- Subpage Portals -->
-    <div class="section">
-      <div class="eyebrow">01 / Dedicated Pages</div>
-      <h2 class="h2">Deep Dives &amp; Case Studies</h2>
-      <div class="grid-2">
-        <a href="#projects" class="card" style="text-decoration:none;display:block;">
-          <div class="mono" style="font-size:11px;color:var(--accent);display:flex;justify-content:space-between;"><span>PROJECTS</span><span>→</span></div>
-          <h3 class="h3" style="margin-top:8px;">Featured Projects &amp; Research</h3>
-          <p class="muted-sm" style="margin-top:6px;">5-kernel Spectral Clustering (GitHub linked), Deloitte forensic simulation, published IJARCCE paper PDF, and Power BI MI dashboards.</p>
-        </a>
-        <a href="#blog" class="card" style="text-decoration:none;display:block;">
-          <div class="mono" style="font-size:11px;color:var(--accent);display:flex;justify-content:space-between;"><span>BLOG</span><span>→</span></div>
-          <h3 class="h3" style="margin-top:8px;">Technical Blog &amp; FlyRank Log</h3>
-          <p class="muted-sm" style="margin-top:6px;">Machine Learning Internship updates (Builder Ladder: Curious), Python pipelines, and audit-ready reporting guides.</p>
-        </a>
-      </div>
-    </div>
-
-    <!-- Experience -->
-    <div class="section">
-      <div class="eyebrow">02 / Career History</div>
-      <h2 class="h2">Experience</h2>
-      <div class="card" style="max-width:720px;">
-        <div class="timeline">
-          <div class="t-item">
-            <span class="t-dot now"></span>
-            <div class="t-head"><span class="h3">Machine Learning Intern</span><span class="mono" style="font-size:12px;color:var(--accent);">Dec 2026 – Present</span></div>
-            <div class="muted-sm">FlyRank AI · Remote (Internship)</div>
-            <p class="muted-sm" style="margin-top:6px;">Selected for the Machine Learning track (Builder Ladder starting level: Curious), focusing on applied ML workflows, Anthropic Academy AI fluency, and open portfolio building.</p>
-          </div>
-          <div class="t-item">
-            <span class="t-dot"></span>
-            <div class="t-head"><span class="h3">Junior Data Analyst (Freelance)</span><span class="mono muted-sm" style="font-size:12px;">Dec 2025 – Present</span></div>
-            <div class="muted-sm">Dream Bricks Financial Ltd, UK</div>
-            <p class="muted-sm" style="margin-top:6px;">Power BI onboarding &amp; loan documentation dashboards, regulated client records in Dynamics 365 / SharePoint, and Excel MI reconciliation.</p>
-          </div>
-          <div class="t-item">
-            <span class="t-dot"></span>
-            <div class="t-head"><span class="h3">Part-Time Sales Assistant</span><span class="mono muted-sm" style="font-size:12px;">Sep 2025 – Present</span></div>
-            <div class="muted-sm">Lefties, UK</div>
-          </div>
-          <div class="t-item">
-            <span class="t-dot"></span>
-            <div class="t-head"><span class="h3">Part-Time Sales Assistant</span><span class="mono muted-sm" style="font-size:12px;">May 2025 – Sep 2025</span></div>
-            <div class="muted-sm">Primark, UK</div>
-          </div>
-          <div class="t-item">
-            <span class="t-dot"></span>
-            <div class="t-head"><span class="h3">Customer Support Analyst</span><span class="mono muted-sm" style="font-size:12px;">Jun 2023 – Jul 2024</span></div>
-            <div class="muted-sm">Readylink Ltd, Coimbatore, India</div>
-          </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-blue">Explore Projects</a>
+          <a href="#blog" class="btn">Read Blog</a>
+          <button type="button" class="btn" onclick="copyEmail()">Copy Email</button>
         </div>
       </div>
     </div>
 
-    <!-- Education & Certifications -->
-    <div class="section">
-      <div class="eyebrow">03 / Credentials</div>
-      <h2 class="h2">Education &amp; Certifications</h2>
-      <div class="grid-2" style="margin-bottom:16px;">
+    <div class="container">
+      <!-- Recruiter Quick-Scan Strip -->
+      <div class="grid-4" style="margin-top:20px;">
         <div class="card">
-          <div class="mono" style="font-size:12px;color:var(--accent);">Sep 2024 – 2025</div>
-          <h3 class="h3" style="margin-top:4px;">MSc Data Analytics &amp; AI</h3>
-          <div class="muted-sm">University of Liverpool, UK</div>
-          <span class="tag tag-accent" style="margin-top:10px;">69.3 (High Merit)</span>
+          <div class="eyebrow">Domain</div>
+          <div class="h3">Financial Services</div>
+          <div class="muted">Regulated Data &amp; MI</div>
         </div>
         <div class="card">
-          <div class="mono muted-sm" style="font-size:12px;">Jul 2020 – May 2024</div>
-          <h3 class="h3" style="margin-top:4px;">B.E. Electronics &amp; Communication</h3>
-          <div class="muted-sm">Sri Krishna College of Engineering, India</div>
-          <span class="tag" style="margin-top:10px;">GPA: 8.1 / 10</span>
+          <div class="eyebrow">Core Stack</div>
+          <div class="h3">Python · SQL · BI</div>
+          <div class="muted">Power BI (DAX), Tableau, VBA</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Credentials</div>
+          <div class="h3">MSc · Cloud Certified</div>
+          <div class="muted">Published Author (IJARCCE)</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Availability</div>
+          <div class="h3">Full-Time Ready</div>
+          <div class="muted">UK · Remote or Relocate</div>
         </div>
       </div>
 
-      <div id="certs-grid" class="grid-3"></div>
-
-      <!-- Upskilling Roadmap -->
-      <div class="card" style="margin-top:16px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
-          <div>
-            <div class="eyebrow" style="margin-bottom:2px;">Currently Learning &amp; Planned</div>
-            <h3 class="h3">Upskilling Roadmap</h3>
-          </div>
-          <span class="tag" style="background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.28);">In Progress · 2026–2027</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-          <span class="tag">Docker (Containerisation)</span>
-          <span class="tag">Snowflake (Cloud Data Warehouse)</span>
-          <span class="tag tag-accent">Anthropic Academy Track (0/20 completed)</span>
-        </div>
-        <details>
-          <summary><span>View all 20 planned Anthropic Academy courses</span><span>▾</span></summary>
-          <div class="grid-2" style="margin-top:14px;">
-            <div>
-              <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;">For All Tracks (10)</div>
-              <ul class="course-list">
-                <li>AI Fluency: Framework &amp; Foundations (Beginner · Suggested)</li>
-                <li>Claude 101 (Beginner)</li>
-                <li>Introduction to Claude Cowork (Beginner)</li>
-                <li>AI Capabilities and Limitations (Beginner)</li>
-                <li>AI Fluency for Students (Beginner)</li>
-                <li>AI Fluency for Small Businesses (Beginner)</li>
-                <li>AI Fluency for Educators (Beginner)</li>
-                <li>Teaching AI Fluency (Intermediate)</li>
-                <li>AI Fluency for Nonprofits (Beginner)</li>
-                <li>AI Fluency for Builders (Intermediate)</li>
-              </ul>
+      <!-- Experience -->
+      <div class="section">
+        <div class="eyebrow">Experience</div>
+        <h2 class="h2">Career History</h2>
+        <div class="card" style="max-width:740px;">
+          <div class="timeline">
+            <div class="t-item">
+              <span class="t-dot now"></span>
+              <div class="t-head"><span class="h3">Machine Learning Intern</span><span class="mono muted" style="font-size:12px;">Dec 2026 – Present</span></div>
+              <div class="muted">FlyRank AI · Remote (Internship)</div>
+              <p class="muted" style="margin-top:4px;">Builder Ladder starting level: Curious · Applied ML workflows, Anthropic Academy AI fluency, and open portfolio projects.</p>
             </div>
-            <div>
-              <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;">For ML &amp; Backend (10)</div>
-              <ul class="course-list">
-                <li>Claude Code 101 (Beginner)</li>
-                <li>Claude Code in Action (Intermediate)</li>
-                <li>Claude Platform 101 (Beginner)</li>
-                <li>Building with the Claude API (Intermediate)</li>
-                <li>Introduction to Model Context Protocol (Intermediate)</li>
-                <li>Model Context Protocol: Advanced Topics (Advanced)</li>
-                <li>Introduction to Agent Skills (Intermediate)</li>
-                <li>Introduction to Subagents (Intermediate)</li>
-                <li>Claude with Amazon Bedrock (Intermediate)</li>
-                <li>Claude with Google Cloud's Vertex AI (Intermediate)</li>
-              </ul>
+            <div class="t-item">
+              <span class="t-dot"></span>
+              <div class="t-head"><span class="h3">Junior Data Analyst (Freelance)</span><span class="mono muted" style="font-size:12px;">Dec 2025 – Present</span></div>
+              <div class="muted">Dream Bricks Financial Ltd, UK</div>
+              <p class="muted" style="margin-top:4px;">Power BI onboarding &amp; loan documentation dashboards, Dynamics 365 / SharePoint records, and Excel MI reconciliation.</p>
+            </div>
+            <div class="t-item">
+              <span class="t-dot"></span>
+              <div class="t-head"><span class="h3">Part-Time Sales Assistant</span><span class="mono muted" style="font-size:12px;">Sep 2025 – Present</span></div>
+              <div class="muted">Lefties, UK</div>
+            </div>
+            <div class="t-item">
+              <span class="t-dot"></span>
+              <div class="t-head"><span class="h3">Part-Time Sales Assistant</span><span class="mono muted" style="font-size:12px;">May 2025 – Sep 2025</span></div>
+              <div class="muted">Primark, UK</div>
+            </div>
+            <div class="t-item">
+              <span class="t-dot"></span>
+              <div class="t-head"><span class="h3">Customer Support Analyst</span><span class="mono muted" style="font-size:12px;">Jun 2023 – Jul 2024</span></div>
+              <div class="muted">Readylink Ltd, Coimbatore, India</div>
             </div>
           </div>
-        </details>
+        </div>
       </div>
-    </div>
 
-    <!-- Skills -->
-    <div class="section" style="padding-top:16px;">
-      <div class="grid-3">
-        <div class="card">
-          <div class="eyebrow">Programming</div>
-          <p class="muted-sm">Python (NumPy, Pandas, scikit-learn, SciPy, Plotly, Streamlit), SQL, MATLAB, Java, C++</p>
+      <!-- Education & Certifications -->
+      <div class="section">
+        <div class="eyebrow">Credentials</div>
+        <h2 class="h2">Education &amp; Certifications</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card">
+            <div class="mono muted" style="font-size:12px;">Sep 2024 – 2025</div>
+            <div class="h3" style="margin-top:4px;">MSc Data Analytics &amp; AI</div>
+            <div class="muted">University of Liverpool, UK</div>
+            <span class="tag tag-accent" style="margin-top:10px;">69.3 (High Merit)</span>
+          </div>
+          <div class="card">
+            <div class="mono muted" style="font-size:12px;">Jul 2020 – May 2024</div>
+            <div class="h3" style="margin-top:4px;">B.E. Electronics &amp; Communication</div>
+            <div class="muted">Sri Krishna College of Engineering, India</div>
+            <span class="tag" style="margin-top:10px;">GPA: 8.1 / 10</span>
+          </div>
         </div>
-        <div class="card">
-          <div class="eyebrow">ML &amp; Statistics</div>
-          <p class="muted-sm">Spectral Clustering, PCA, K-Means, Graph Laplacians, Statistical Modelling</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">BI &amp; Platforms</div>
-          <p class="muted-sm">Power BI (DAX), Tableau, Excel (VBA), Dynamics 365, SharePoint, Folium, Git/GitHub · <em>Learning: Docker, Snowflake</em></p>
-        </div>
-      </div>
-    </div>
 
-    <footer>
-      <div>
-        <h3 class="h3">Let's connect.</h3>
-        <div class="muted-sm">Liverpool, UK · Seeking full-time data science roles.</div>
+        <div id="certs-grid" class="grid-3"></div>
+
+        <div class="card" style="margin-top:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <div>
+              <div class="eyebrow" style="margin-bottom:2px;">In Progress · 2026–2027</div>
+              <div class="h3">Upskilling Roadmap</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="tag">Docker</span>
+              <span class="tag">Snowflake</span>
+              <span class="tag tag-accent">Anthropic Academy (0/20)</span>
+            </div>
+          </div>
+          <details>
+            <summary><span>View all 20 planned Anthropic Academy courses</span><span>▾</span></summary>
+            <div class="grid-2" style="margin-top:12px;">
+              <div>
+                <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;">For All Tracks (10)</div>
+                <ul class="course-list">
+                  <li>AI Fluency: Framework &amp; Foundations</li>
+                  <li>Claude 101</li>
+                  <li>Introduction to Claude Cowork</li>
+                  <li>AI Capabilities and Limitations</li>
+                  <li>AI Fluency for Students</li>
+                  <li>AI Fluency for Small Businesses</li>
+                  <li>AI Fluency for Educators</li>
+                  <li>Teaching AI Fluency</li>
+                  <li>AI Fluency for Nonprofits</li>
+                  <li>AI Fluency for Builders</li>
+                </ul>
+              </div>
+              <div>
+                <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;">For ML &amp; Backend (10)</div>
+                <ul class="course-list">
+                  <li>Claude Code 101</li>
+                  <li>Claude Code in Action</li>
+                  <li>Claude Platform 101</li>
+                  <li>Building with the Claude API</li>
+                  <li>Introduction to Model Context Protocol</li>
+                  <li>Model Context Protocol: Advanced Topics</li>
+                  <li>Introduction to Agent Skills</li>
+                  <li>Introduction to Subagents</li>
+                  <li>Claude with Amazon Bedrock</li>
+                  <li>Claude with Google Cloud's Vertex AI</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
-      <div class="chip-row" style="margin-top:0;">
-        <button type="button" class="chip" onclick="copyEmail()">vimalmohanraj72@gmail.com</button>
-        <a href="https://www.linkedin.com/in/charran-mohanraj-868390220/" target="_blank" rel="noopener noreferrer" class="chip">LinkedIn ↗</a>
-      </div>
-    </footer>
-    <div class="mono muted-sm" style="display:flex;justify-content:space-between;font-size:12px;">
-      <span>© <span id="year">2026</span> Charran Mohanraj</span>
-      <span>charran.dev</span>
+
+      <footer>
+        <div>
+          <div class="h3">Let's connect.</div>
+          <div class="muted">Liverpool, UK · Open to relocate &amp; remote.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="copyEmail()">vimalmohanraj72@gmail.com</button>
+          <a href="https://www.linkedin.com/in/charran-mohanraj-868390220/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+        </div>
+      </footer>
     </div>
   </section>
 
   <!-- ==================== VIEW 2: PROJECTS ==================== -->
   <section id="view-projects" class="view container" style="padding-top:42px;">
     <a href="#home" class="back-btn">← Back to Home</a>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:26px;">
       <div>
-        <div class="eyebrow">// selected work</div>
+        <div class="eyebrow">Selected Work</div>
         <h1 class="h2" style="margin-bottom:0;font-size:clamp(2rem,4vw,3rem);">Projects &amp; Research</h1>
       </div>
       <div id="project-filters" class="filters"></div>
@@ -417,17 +405,17 @@
   <section id="view-blog" class="view container narrow" style="padding-top:42px;">
     <div id="blog-index">
       <a href="#home" class="back-btn">← Back to Home</a>
-      <div class="eyebrow">// technical writing</div>
+      <div class="eyebrow">Technical Writing</div>
       <h1 class="h2" style="font-size:clamp(2rem,4vw,3rem);">Blog &amp; Case Studies</h1>
       <div id="blog-list" style="display:flex;flex-direction:column;gap:14px;"></div>
     </div>
 
     <div id="article-reader" style="display:none;">
       <button type="button" class="back-btn" onclick="closeArticle()">← All Articles</button>
-      <div class="card" style="padding:30px;">
-        <div id="article-meta" class="mono muted-sm" style="font-size:12px;margin-bottom:10px;"></div>
-        <h1 id="article-title" style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;line-height:1.18;margin-bottom:14px;"></h1>
-        <div id="article-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;"></div>
+      <div class="card" style="padding:28px;">
+        <div id="article-meta" class="mono muted" style="font-size:12px;margin-bottom:8px;"></div>
+        <h1 id="article-title" style="font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:700;line-height:1.15;margin-bottom:12px;"></h1>
+        <div id="article-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px;"></div>
         <div id="article-body" class="prose"></div>
       </div>
     </div>
@@ -437,6 +425,92 @@
 
   <script>
     const EMAIL = 'vimalmohanraj72@gmail.com';
+    const weatherState = { temp: '--', condition: 'Loading...', city: 'Liverpool, UK' };
+    let activeSlide = 0;
+    let isPlaying = true;
+    let slideTimer;
+
+    // Live AI & Data News (free Hacker News Algolia API, no key needed)
+    const aiNewsState = [
+      { title: 'Loading latest AI & ML headlines...', meta: 'Hacker News · Live' },
+    ];
+    fetch('https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20%22machine%20learning%22&tags=story&hitsPerPage=3')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.hits || !d.hits.length) return;
+        aiNewsState.length = 0;
+        d.hits.forEach(h => {
+          aiNewsState.push({
+            title: (h.title || 'AI Update').slice(0, 52),
+            meta: `${h.points || 0} pts · Hacker News`,
+          });
+        });
+        renderMobileScreen();
+      })
+      .catch(() => {
+        aiNewsState.length = 0;
+        aiNewsState.push(
+          { title: 'Open-weight reasoning models gain traction', meta: 'AI Digest' },
+          { title: 'Python & SQL remain top data science skills', meta: 'Data Digest' },
+          { title: 'Lightweight local LLMs enter production workflows', meta: 'ML Digest' }
+        );
+      });
+
+    // Playable Graph Game ("Connect Nodes 1 → 5")
+    const graphGame = {
+      nodes: [],
+      next: 1,
+      startTime: null,
+      lastTime: null,
+      bestTime: null,
+      reset() {
+        const coords = [
+          { x: 110, y: 155 }, { x: 245, y: 115 }, { x: 380, y: 240 },
+          { x: 515, y: 145 }, { x: 280, y: 310 }
+        ];
+        for (let i = coords.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [coords[i], coords[j]] = [coords[j], coords[i]];
+        }
+        this.nodes = coords.map((c, idx) => ({ id: idx + 1, x: c.x, y: c.y, hit: false }));
+        this.next = 1;
+        this.startTime = null;
+      },
+      tap(px, py) {
+        for (const n of this.nodes) {
+          const dist = Math.hypot(px - n.x, py - n.y);
+          if (dist <= 34 && n.id === this.next) {
+            if (this.next === 1) this.startTime = performance.now();
+            n.hit = true;
+            this.next += 1;
+            if (this.next > 5) {
+              const sec = ((performance.now() - this.startTime) / 1000).toFixed(2);
+              this.lastTime = sec;
+              if (!this.bestTime || Number(sec) < Number(this.bestTime)) this.bestTime = sec;
+              setTimeout(() => this.reset(), 900);
+            }
+            return true;
+          }
+        }
+        return false;
+      }
+    };
+    graphGame.reset();
+
+    // Fetch live Liverpool weather (free Open-Meteo API, no key needed)
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=53.4084&longitude=-2.9916&current=temperature_2m,weather_code&timezone=Europe/London')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.current) return;
+        weatherState.temp = `${Math.round(d.current.temperature_2m)}°C`;
+        const code = d.current.weather_code;
+        weatherState.condition = code === 0 ? 'Clear sky' : code <= 3 ? 'Partly cloudy' : code <= 48 ? 'Foggy' : code <= 67 ? 'Rain' : code <= 77 ? 'Snow' : 'Showers';
+        renderMobileScreen();
+      })
+      .catch(() => {
+        weatherState.temp = 'UK';
+        weatherState.condition = 'GMT Local Time';
+      });
 
     const CERTIFICATIONS = [
       { title: 'Data Analytics Job Simulation', issuer: 'Deloitte Australia (Forage)', date: 'Jul 2025', note: 'Code: dp6j7LGknaMFpM3it', link: '' },
@@ -450,141 +524,78 @@
 
     const PROJECTS = [
       {
-        title: 'US E-Commerce Spectral Clustering Dashboard',
-        category: 'ML & AI',
-        meta: 'Python · Streamlit · Power BI',
-        description: 'Built a 4-tab Streamlit analytics app on the 2020 US e-commerce dataset (3,312 rows) comparing 5 spectral affinity methods (Nearest Neighbors, RBF, Precomputed, Cosine, Manhattan) with @st.cache_data caching, polar radar profiles, Silhouette/Davies-Bouldin/Calinski-Harabasz validation (0.883 Silhouette), Folium US state mapping, and a clustered CSV export for Power BI DAX dashboards.',
-        tags: ['Spectral Clustering', '5 Affinity Methods', 'Streamlit', 'Folium', 'Power BI'],
-        highlight: '0.883 Silhouette',
-        link: 'https://github.com/Charranm/sphlablablah',
-        linkLabel: 'View Code on GitHub ↗',
+        title: 'US E-Commerce Spectral Clustering Dashboard', category: 'ML & AI', meta: 'Python · Streamlit · Power BI',
+        description: 'Built a 4-tab Streamlit analytics app on the 2020 US e-commerce dataset (3,312 rows) comparing 5 spectral affinity methods (Nearest Neighbors, RBF, Precomputed, Cosine, Manhattan) with @st.cache_data caching, polar radar profiles, validation metrics (0.883 Silhouette), Folium US state mapping, and CSV export for Power BI.',
+        tags: ['Spectral Clustering', '5 Affinity Methods', 'Streamlit', 'Folium', 'Power BI'], highlight: '0.883 Silhouette',
+        link: 'https://github.com/Charranm/sphlablablah', linkLabel: 'View Code on GitHub ↗',
       },
       {
-        title: 'Forensic Data Classification & Fraud Risk Simulation',
-        category: 'BI & Data',
-        meta: 'Deloitte Australia / Forage',
-        description: 'Completed a forensic technology simulation detecting anomalous invoicing, classifying transaction risk, cross-referencing entity relationships, and delivering an interactive Tableau executive dashboard to communicate compliance exposures.',
-        tags: ['Fraud Detection', 'Risk Classification', 'Tableau', 'Excel'],
-        highlight: 'Compliance & Risk',
+        title: 'Forensic Data Classification & Fraud Risk Simulation', category: 'BI & Data', meta: 'Deloitte Australia / Forage',
+        description: 'Forensic technology simulation detecting anomalous invoicing, classifying transaction risk, cross-referencing entity relationships, and delivering an interactive Tableau executive dashboard.',
+        tags: ['Fraud Detection', 'Risk Classification', 'Tableau', 'Excel'], highlight: 'Compliance & Risk',
       },
       {
-        title: 'Autonomous UAV-Assisted Wireless Network Communication',
-        category: 'Research',
-        meta: 'Published Research · IJARCCE',
-        description: 'Engineered a high-fidelity MATLAB simulation optimizing 3D UAV aerial relay coordinates (altitude, elevation angle, and azimuth) to overcome severe RF attenuation, achieving a 40–50 dBm signal-strength improvement.',
-        tags: ['MATLAB', 'RF Propagation', '3D Optimization', 'IJARCCE'],
-        highlight: '+40–50 dBm Gain',
-        link: 'https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf',
-        linkLabel: 'Read Published Paper (PDF) ↗',
+        title: 'Autonomous UAV-Assisted Wireless Network Communication', category: 'Research', meta: 'Published Research · IJARCCE',
+        description: 'High-fidelity MATLAB simulation optimizing 3D UAV aerial relay coordinates (altitude, elevation angle, azimuth) to overcome severe RF attenuation, achieving a 40–50 dBm signal-strength improvement.',
+        tags: ['MATLAB', 'RF Propagation', '3D Optimization', 'IJARCCE'], highlight: '+40–50 dBm Gain',
+        link: 'https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf', linkLabel: 'Read Published Paper (PDF) ↗',
       },
       {
-        title: 'Power BI & Regulated Operations MI Suite',
-        category: 'BI & Data',
-        meta: 'Dream Bricks Financial Ltd',
-        description: 'Built onboarding visibility and loan documentation tracking dashboards in Power BI backed by Dynamics 365, SharePoint, and Excel data reconciliation workflows for scheduled operational MI reporting.',
-        tags: ['Dynamics 365', 'SharePoint', 'Power BI', 'Excel Reconciliation'],
-        highlight: 'Live Operations',
+        title: 'Power BI & Regulated Operations MI Suite', category: 'BI & Data', meta: 'Dream Bricks Financial Ltd',
+        description: 'Onboarding visibility and loan documentation tracking dashboards in Power BI backed by Dynamics 365, SharePoint, and Excel reconciliation workflows.',
+        tags: ['Dynamics 365', 'SharePoint', 'Power BI', 'Excel Reconciliation'], highlight: 'Live Operations',
       },
     ];
 
     const POSTS = [
       {
-        id: 'joining-flyrank-ml-internship',
-        date: 'Dec 2026',
-        readTime: '3 min read',
+        id: 'joining-flyrank-ml-internship', date: 'Dec 2026', readTime: '3 min read',
         title: 'Joining FlyRank AI — Machine Learning Internship & Builder Ladder',
         excerpt: 'Starting my remote Machine Learning Internship at FlyRank AI at the Curious tier on the Builder Ladder, focusing on applied ML, AI fluency, and open portfolio building.',
         tags: ['FlyRank AI', 'Machine Learning', 'Builder Ladder'],
         content: [
-          { type: 'p', text: 'I have officially joined the <strong>FlyRank AI Machine Learning Internship</strong> (remote, self-paced cohort), focused on applied ML engineering and building transparent, portfolio-ready work.' },
+          { type: 'p', text: 'I have officially joined the <strong>FlyRank AI Machine Learning Internship</strong> (remote, self-paced cohort), focused on applied ML engineering and transparent, portfolio-ready work.' },
           { type: 'h2', text: 'Builder Ladder Starting Level: Curious' },
-          { type: 'p', text: 'The program tracks growth across four stages: <code>Curious</code> → <code>Tinkerer</code> → <code>Builder</code> → <code>Shipper</code>. I logged my starting baseline as <strong>Curious</strong> to establish a clear before/after signal for mentors and peers.' },
-          { type: 'p', text: '<a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary mono" style="font-size:12px;">Visit flyrank.ai →</a>' },
+          { type: 'p', text: 'Growth is tracked across four stages: <code>Curious</code> → <code>Tinkerer</code> → <code>Builder</code> → <code>Shipper</code>.' },
+          { type: 'p', text: '<a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Visit flyrank.ai →</a>' },
         ],
       },
       {
-        id: 'spectral-clustering-customer-risk',
-        date: 'Dec 2026',
-        readTime: '7 min read',
+        id: 'spectral-clustering-customer-risk', date: 'Dec 2026', readTime: '7 min read',
         title: 'Benchmarking 5 Spectral Clustering Kernels in Streamlit',
-        excerpt: 'How I built a cached multi-affinity Spectral Clustering engine comparing Nearest Neighbors, RBF, Precomputed, Cosine, and Manhattan kernels with Plotly radar charts and Folium US state mapping.',
+        excerpt: 'Cached multi-affinity Spectral Clustering engine comparing Nearest Neighbors, RBF, Precomputed, Cosine, and Manhattan kernels.',
         tags: ['Python', 'Streamlit', 'Clustering'],
         content: [
-          { type: 'p', text: 'For non-linear customer purchasing behaviour, I built a 4-tab Streamlit application comparing five spectral affinity matrices side by side: <code>nearest_neighbors</code>, <code>rbf</code>, <code>precomputed</code>, <code>cosine</code>, and <code>manhattan</code>.' },
-          { type: 'h2', text: 'Cached Multi-Affinity Runner' },
-          { type: 'code', lang: 'python', code: `@st.cache_data
-def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10):
-    X_input = np.nan_to_num(X_input, nan=0.0, posinf=0.0, neginf=0.0)
-    n_clusters = min(n_clusters, X_input.shape[0])
-
-    if method == "precomputed":
-        affinity_matrix = X_input
-    elif method == "rbf":
-        affinity_matrix = rbf_kernel(X_input, gamma=gamma)
-    elif method == "nearest_neighbors":
-        affinity_matrix = kneighbors_graph(
-            X_input, n_neighbors=min(neighbors, X_input.shape[0] - 1), include_self=True
-        ).toarray()
-    elif method == "cosine":
-        affinity_matrix = cosine_similarity(X_input)
-    elif method == "manhattan":
-        from sklearn.metrics import pairwise_distances
-        affinity_matrix = np.exp(-pairwise_distances(X_input, metric="manhattan"))
-    else:
-        raise ValueError(f"Unknown method '{method}'")
-
-    affinity_matrix = np.nan_to_num(affinity_matrix, nan=0.0, posinf=0.0, neginf=0.0)
-    affinity_matrix[affinity_matrix < 0] = 0
-
-    return SpectralClustering(
-        n_clusters=n_clusters, affinity="precomputed", assign_labels="kmeans", random_state=42
-    ).fit_predict(affinity_matrix)` },
-          { type: 'p', text: 'Every run evaluates Silhouette (peaking at <strong>0.883</strong>), Davies–Bouldin, and Calinski–Harabasz scores, and exports <code>US_Ecommerce_Clustered.csv</code> directly for Power BI.' },
+          { type: 'p', text: 'Comparing five spectral affinity matrices side by side: <code>nearest_neighbors</code>, <code>rbf</code>, <code>precomputed</code>, <code>cosine</code>, and <code>manhattan</code>.' },
+          { type: 'code', lang: 'python', code: `@st.cache_data\ndef run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10):\n    X_input = np.nan_to_num(X_input, nan=0.0, posinf=0.0, neginf=0.0)\n    if method == "rbf":\n        affinity = rbf_kernel(X_input, gamma=gamma)\n    elif method == "cosine":\n        affinity = cosine_similarity(X_input)\n    else:\n        affinity = X_input\n    return SpectralClustering(n_clusters=n_clusters, affinity="precomputed", random_state=42).fit_predict(affinity)` },
         ],
       },
       {
-        id: 'audit-ready-mi-reporting',
-        date: 'Nov 2026',
-        readTime: '5 min read',
-        title: 'Building Audit-Ready MI Reporting in Regulated Financial Services',
-        excerpt: 'A practical workflow connecting Dynamics 365, SharePoint, Excel VBA reconciliation, and Power BI DAX.',
-        tags: ['Power BI', 'Dynamics 365', 'Operations'],
-        content: [
-          { type: 'p', text: 'In regulated financial services, management information is only useful if every number reconciles back to an auditable client case file.' },
-          { type: 'h2', text: '1. Single Source of Truth' },
-          { type: 'p', text: 'Client records and case histories live in <code>Dynamics 365</code> and <code>SharePoint</code>, flagging missing items directly inside tracking tables.' },
-        ],
-      },
-      {
-        id: 'uav-3d-relay-rf-coverage',
-        date: 'Oct 2026',
-        readTime: '4 min read',
+        id: 'uav-3d-relay-rf-coverage', date: 'Oct 2026', readTime: '4 min read',
         title: 'Optimising 3D UAV Relay Positions for Disaster-Zone RF Coverage',
-        excerpt: 'Summary of my published IJARCCE research using MATLAB to optimise aerial relay altitude, elevation angle, and azimuth for a 40–50 dBm signal gain.',
+        excerpt: 'Published IJARCCE research using MATLAB for a 40–50 dBm RF signal gain.',
         tags: ['Research', 'MATLAB', 'IJARCCE'],
         content: [
-          { type: 'p', text: 'This published <strong>IJARCCE</strong> study models an autonomous UAV acting as a dynamic aerial relay node, achieving a validated <strong>40–50 dBm improvement</strong> in received signal strength.' },
-          { type: 'p', text: '<a href="https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary mono" style="font-size:12px;">Read Full Paper on IJARCCE (PDF) →</a>' },
+          { type: 'p', text: 'Achieved a validated <strong>40–50 dBm improvement</strong> in received signal strength via 3D aerial relay positioning.' },
+          { type: 'p', text: '<a href="https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Read Full Paper (PDF) →</a>' },
         ],
       },
     ];
 
-    // Render Certs
+    // Render static sections
     document.getElementById('certs-grid').innerHTML = CERTIFICATIONS.map(c => `
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;" class="mono">
-            <span style="color:var(--accent);">${c.date}</span>
-            <span class="muted-sm">${c.note}</span>
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;" class="mono muted">
+            <span>${c.date}</span><span>${c.note}</span>
           </div>
           <div class="h3" style="font-size:14px;">${c.title}</div>
-          <div class="muted-sm" style="margin-top:4px;font-size:12px;">${c.issuer}</div>
+          <div class="muted" style="font-size:12.5px;margin-top:2px;">${c.issuer}</div>
         </div>
         ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener noreferrer" class="sub-link">Verify Credential →</a>` : ''}
       </div>
     `).join('');
 
-    // Render Projects + Filters
     const categories = ['All', 'ML & AI', 'BI & Data', 'Research'];
     let activeCat = 'All';
     function renderFilters() {
@@ -599,44 +610,39 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
           <div>
             <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <span class="mono muted-sm" style="font-size:11px;text-transform:uppercase;">${p.meta}</span>
+              <span class="mono muted" style="font-size:11px;text-transform:uppercase;">${p.meta}</span>
               <span class="tag tag-accent">${p.highlight}</span>
             </div>
-            <h2 class="h3" style="font-size:18px;margin-bottom:10px;">${p.title}</h2>
-            <p class="muted-sm" style="margin-bottom:16px;line-height:1.6;">${p.description}</p>
+            <h2 class="h3" style="font-size:17px;margin-bottom:8px;">${p.title}</h2>
+            <p class="muted" style="margin-bottom:14px;">${p.description}</p>
           </div>
           <div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-            ${p.link ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--card-border);"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="sub-link" style="margin-top:0;">${p.linkLabel}</a></div>` : ''}
+            ${p.link ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="sub-link" style="margin-top:0;">${p.linkLabel}</a></div>` : ''}
           </div>
         </div>
       `).join('');
     }
-    renderFilters();
-    renderProjects();
+    renderFilters(); renderProjects();
 
-    // Render Blog + Article Reader
     function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
     document.getElementById('blog-list').innerHTML = POSTS.map(p => `
       <button type="button" class="card" style="text-align:left;width:100%;cursor:pointer;" onclick="openArticle('${p.id}')">
-        <div class="mono muted-sm" style="font-size:12px;margin-bottom:6px;">${p.date} · ${p.readTime}</div>
+        <div class="mono muted" style="font-size:12px;margin-bottom:4px;">${p.date} · ${p.readTime}</div>
         <div class="h3" style="font-size:17px;">${p.title}</div>
-        <p class="muted-sm" style="margin-top:6px;">${p.excerpt}</p>
+        <p class="muted" style="margin-top:4px;">${p.excerpt}</p>
       </button>
     `).join('');
 
     function openArticle(id) {
-      const p = POSTS.find(x => x.id === id);
-      if (!p) return;
+      const p = POSTS.find(x => x.id === id); if (!p) return;
       document.getElementById('article-meta').textContent = `${p.date} · ${p.readTime}`;
       document.getElementById('article-title').textContent = p.title;
       document.getElementById('article-tags').innerHTML = p.tags.map(t => `<span class="tag tag-accent">#${t.toLowerCase().replace(/\s+/g, '-')}</span>`).join('');
-      document.getElementById('article-body').innerHTML = p.content.map(b => {
-        if (b.type === 'h2') return `<h2>${b.text}</h2>`;
-        if (b.type === 'p') return `<p>${b.text}</p>`;
-        if (b.type === 'code') return `<div class="code-box"><div class="code-head">${b.lang}</div><pre><code>${escapeHtml(b.code)}</code></pre></div>`;
-        return '';
-      }).join('');
+      document.getElementById('article-body').innerHTML = p.content.map(b =>
+        b.type === 'h2' ? `<h2>${b.text}</h2>` : b.type === 'p' ? `<p>${b.text}</p>` :
+        `<div class="code-box"><div class="code-head">${b.lang}</div><pre><code>${escapeHtml(b.code)}</code></pre></div>`
+      ).join('');
       document.getElementById('blog-index').style.display = 'none';
       document.getElementById('article-reader').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -646,112 +652,226 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
       document.getElementById('blog-index').style.display = 'block';
     }
 
-    // Instant Hash Router (separate page views inside one file)
+    // Hash Router
     function route() {
       const hash = (location.hash || '#home').replace('#', '');
       const valid = ['home', 'projects', 'blog'].includes(hash) ? hash : 'home';
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${valid}`).classList.add('active');
-      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.nav === valid));
+      document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === valid));
       if (valid === 'blog') closeArticle();
       window.scrollTo({ top: 0 });
     }
     window.addEventListener('hashchange', route);
     route();
 
-    // Theme Toggle
+    // Theme toggle & Toast
     document.getElementById('theme-toggle').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
-
-    // Copy Email Toast
     function copyEmail() {
-      const temp = document.createElement('textarea');
-      temp.value = EMAIL;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      const t = document.getElementById('toast');
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+      const t = document.createElement('textarea'); t.value = EMAIL; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); document.body.removeChild(t);
+      const toast = document.getElementById('toast'); toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
-    // Scroll Progress Bar
-    const bar = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      bar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
-    }, { passive: true });
+    // Slide Controls
+    function setSlide(i) {
+      activeSlide = i;
+      document.querySelectorAll('.dot-btn').forEach((d, idx) => d.classList.toggle('active', idx === i));
+      renderMobileScreen();
+    }
+    document.querySelectorAll('.dot-btn').forEach(btn => {
+      btn.addEventListener('click', () => setSlide(Number(btn.dataset.slide)));
+    });
+    function startSlides() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => { if (isPlaying) setSlide((activeSlide + 1) % 4); }, 5000);
+    }
+    document.getElementById('play-toggle').addEventListener('click', (e) => {
+      isPlaying = !isPlaying;
+      e.currentTarget.textContent = isPlaying ? '❚❚' : '▶';
+    });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    function renderMobileScreen() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      const el = document.getElementById('mobile-screen');
+      if (activeSlide === 0) {
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#34d399;">LIVE · ${weatherState.city}</div><div style="font-size:36px;font-weight:700;margin:8px 0 2px;">${timeStr}</div><div style="font-size:13px;color:#94a3b8;">${dateStr} · ${weatherState.temp} ${weatherState.condition}</div>`;
+      } else if (activeSlide === 1) {
+        const items = aiNewsState.map(n => `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.1);font-size:12.5px;color:#e2e8f0;">${n.title}<div style="font-size:10px;color:#94a3b8;">${n.meta}</div></div>`).join('');
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#38bdf8;">LIVE AI &amp; DATA NEWS</div>${items}`;
+      } else if (activeSlide === 2) {
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#34d399;">FLYRANK AI</div><div style="font-size:24px;font-weight:700;margin:8px 0 2px;">ML Intern</div><div style="font-size:13px;color:#94a3b8;">Builder Ladder: Curious → Shipper</div>`;
+      } else {
+        const status = graphGame.lastTime ? `Last: ${graphGame.lastTime}s · Best: ${graphGame.bestTime}s` : 'Tap nodes in order 1 → 5';
+        const btns = graphGame.nodes.map(n => `<button type="button" onclick="graphGame.tap(${n.x},${n.y});renderMobileScreen();" style="padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;background:${n.hit ? '#10b981' : '#1e293b'};color:${n.hit ? '#052e16' : '#fff'};">${n.id}</button>`).join('');
+        el.innerHTML = `<div class="mono" style="font-size:11px;color:#a78bfa;">GRAPH GAME · CONNECT 1 → 5</div><div style="font-size:12px;color:#94a3b8;margin:6px 0 10px;">${status}</div><div style="display:flex;gap:8px;flex-wrap:wrap;">${btns}</div>`;
+      }
+    }
+    setInterval(renderMobileScreen, 1000);
+    renderMobileScreen();
+    startSlides();
 
-    // Lazy-load Three.js 3D Laptop ONLY on desktop (>= 1024px) so mobile stays ultra-fast
-    if (window.innerWidth >= 1024) {
+    // Load Three.js 3D Interactive Laptop on desktop/tablet only
+    if (window.innerWidth >= 768) {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
       s.defer = true;
-      s.onload = initDesktopLaptop;
+      s.onload = initLaptop3D;
       document.body.appendChild(s);
     }
 
-    function initDesktopLaptop() {
+    function initLaptop3D() {
       const canvas = document.getElementById('bg-3d');
+      const wrap = canvas.parentElement;
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 1.2, 11.5);
+      const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.3, 9.2);
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-      const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(8, 12, 10); scene.add(key);
-      const rim = new THREE.DirectionalLight(0x10b981, 0.6); rim.position.set(-8, 4, -6); scene.add(rim);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(6, 10, 8); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x0071e3, 0.55); rim.position.set(-7, 4, -5); scene.add(rim);
 
       const laptop = new THREE.Group();
       scene.add(laptop);
+      const alu = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.72, roughness: 0.25 });
+      const dark = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.3, roughness: 0.6 });
 
-      const alu = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.78, roughness: 0.24 });
-      const dark = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.35, roughness: 0.55 });
-      laptop.add(new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 3.1), alu));
-      const kb = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.04, 1.45), dark); kb.position.set(0, 0.1, -0.35); laptop.add(kb);
-      const tp = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.025, 0.78), alu); tp.position.set(0, 0.095, 0.85); laptop.add(tp);
+      laptop.add(new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.16, 3.3), alu));
+      const kb = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.035, 1.55), dark); kb.position.set(0, 0.09, -0.35); laptop.add(kb);
+      const tp = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.02, 0.8), alu); tp.position.set(0, 0.088, 0.88); laptop.add(tp);
 
-      const lidPivot = new THREE.Group(); lidPivot.position.set(0, 0.09, -1.5); laptop.add(lidPivot);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.95, 0.12), alu); lid.position.set(0, 1.475, 0); lidPivot.add(lid);
+      const pivot = new THREE.Group(); pivot.position.set(0, 0.08, -1.6); laptop.add(pivot);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(5.0, 3.15, 0.11), alu); lid.position.set(0, 1.575, 0); pivot.add(lid);
 
-      const sc = document.createElement('canvas'); sc.width = 512; sc.height = 320;
+      // Live Interactive 2D Canvas Texture for Laptop Screen
+      const sc = document.createElement('canvas'); sc.width = 640; sc.height = 400;
       const ctx = sc.getContext('2d');
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 512, 320);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(24, 24, 464, 34);
-      ctx.fillStyle = '#10b981'; ctx.fillRect(36, 36, 90, 10);
-      [90, 140, 115, 185, 160, 210, 175].forEach((h, i) => {
-        ctx.fillStyle = i === 5 ? '#10b981' : '#38bdf8';
-        ctx.fillRect(46 + i * 62, 260 - h, 42, h);
-      });
-      const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.25, 2.65), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc) }));
-      screen.position.set(0, 1.475, 0.068);
-      lidPivot.add(screen);
+      const tex = new THREE.CanvasTexture(sc);
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.65, 2.85), new THREE.MeshBasicMaterial({ map: tex }));
+      screen.position.set(0, 1.575, 0.062);
+      pivot.add(screen);
 
-      let sp = 0, targetP = 0, mx = 0, my = 0;
-      window.addEventListener('scroll', () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        targetP = Math.min(1, Math.max(0, window.scrollY / max));
-      }, { passive: true });
+      function drawScreen() {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 640, 400);
+        // Subtle macOS-style top bar
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, 640, 36);
+        ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(22 + i * 18, 18, 5, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 13px monospace'; ctx.fillText('charran.dev — live display', 86, 22);
+
+        if (activeSlide === 0) {
+          const now = new Date();
+          const t = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          const d = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+          ctx.fillStyle = '#34d399'; ctx.font = '600 16px monospace'; ctx.fillText(`● LIVE · ${weatherState.city.toUpperCase()}`, 44, 96);
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 84px Inter, sans-serif'; ctx.fillText(t, 44, 198);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '500 22px Inter, sans-serif'; ctx.fillText(d, 44, 242);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(44, 276, 552, 76);
+          ctx.fillStyle = '#38bdf8'; ctx.font = '700 30px Inter, sans-serif'; ctx.fillText(weatherState.temp, 68, 325);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = '500 22px Inter, sans-serif'; ctx.fillText(weatherState.condition, 160, 322);
+        } else if (activeSlide === 1) {
+          ctx.fillStyle = '#38bdf8'; ctx.font = '600 16px monospace'; ctx.fillText('● LIVE AI & DATA SCIENCE NEWS', 44, 86);
+          aiNewsState.slice(0, 3).forEach((item, i) => {
+            const y = 120 + i * 84;
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(44, y, 552, 68);
+            ctx.fillStyle = '#f8fafc'; ctx.font = '600 19px Inter, sans-serif';
+            ctx.fillText(item.title, 62, y + 32);
+            ctx.fillStyle = '#94a3b8'; ctx.font = '500 13px monospace';
+            ctx.fillText(item.meta, 62, y + 54);
+          });
+        } else if (activeSlide === 2) {
+          ctx.fillStyle = '#34d399'; ctx.font = '600 16px monospace'; ctx.fillText('FLYRANK AI · INTERNSHIP TRACK', 44, 96);
+          ctx.fillStyle = '#ffffff'; ctx.font = '700 46px Inter, sans-serif'; ctx.fillText('Machine Learning Intern', 44, 156);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '500 20px Inter, sans-serif'; ctx.fillText('Builder Ladder Progression', 44, 212);
+          ['Curious', 'Tinkerer', 'Builder', 'Shipper'].forEach((lvl, i) => {
+            ctx.fillStyle = i === 0 ? '#10b981' : '#1e293b';
+            ctx.fillRect(44 + i * 140, 240, 128, 52);
+            ctx.fillStyle = i === 0 ? '#052e16' : '#cbd5e1';
+            ctx.font = '700 16px Inter, sans-serif'; ctx.fillText(lvl, 72 + i * 140, 272);
+          });
+        } else {
+          ctx.fillStyle = '#a78bfa'; ctx.font = '600 15px monospace';
+          ctx.fillText('GRAPH GAME · CLICK NODES 1 → 5', 44, 72);
+          if (graphGame.bestTime) {
+            ctx.fillStyle = '#34d399'; ctx.font = '600 14px monospace';
+            ctx.fillText(`BEST: ${graphGame.bestTime}s`, 490, 72);
+          }
+
+          // Draw connecting edges between hit nodes
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 4;
+          const orderedHit = graphGame.nodes.filter(n => n.hit).sort((a, b) => a.id - b.id);
+          if (orderedHit.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(orderedHit[0].x, orderedHit[0].y);
+            for (let i = 1; i < orderedHit.length; i++) ctx.lineTo(orderedHit[i].x, orderedHit[i].y);
+            ctx.stroke();
+          }
+
+          // Draw clickable nodes
+          graphGame.nodes.forEach(n => {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 26, 0, Math.PI * 2);
+            ctx.fillStyle = n.hit ? '#10b981' : (n.id === graphGame.next ? '#38bdf8' : '#1e293b');
+            ctx.fill();
+            ctx.strokeStyle = n.hit ? '#34d399' : '#64748b';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = n.hit ? '#052e16' : '#ffffff';
+            ctx.font = '700 22px Inter, sans-serif';
+            ctx.fillText(String(n.id), n.x - 7, n.y + 8);
+          });
+
+          ctx.fillStyle = '#94a3b8'; ctx.font = '500 14px monospace';
+          const footerMsg = graphGame.next > 5 ? `Connected in ${graphGame.lastTime}s! Resetting...` : `Next node: ${graphGame.next}`;
+          ctx.fillText(footerMsg, 44, 372);
+        }
+        tex.needsUpdate = true;
+      }
+
+      setInterval(drawScreen, 1000);
+      drawScreen();
+
+      // Raycaster so you can click the graph game nodes directly on the 3D laptop screen
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      canvas.addEventListener('click', (e) => {
+        if (activeSlide !== 3) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObject(screen);
+        if (hits.length && hits[0].uv) {
+          const px = hits[0].uv.x * sc.width;
+          const py = (1 - hits[0].uv.y) * sc.height;
+          if (graphGame.tap(px, py)) drawScreen();
+        }
+      });
+
+      let mx = 0, my = 0;
       window.addEventListener('mousemove', e => { mx = (e.clientX / window.innerWidth) * 2 - 1; my = -(e.clientY / window.innerHeight) * 2 + 1; });
-      window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+      window.addEventListener('resize', () => {
+        if (!wrap.clientWidth) return;
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
 
       (function animate() {
         requestAnimationFrame(animate);
-        sp += (targetP - sp) * 0.06;
-        laptop.position.x = THREE.MathUtils.lerp(3.1, -1.8, Math.min(1, sp * 1.4));
-        laptop.position.y = THREE.MathUtils.lerp(-0.4, 0.1, sp) + Math.sin(Date.now() * 0.0012) * 0.08;
-        laptop.position.z = THREE.MathUtils.lerp(0, -3.2, sp);
-        laptop.rotation.y = THREE.MathUtils.lerp(-0.42, 0.35, sp) + mx * 0.12;
-        laptop.rotation.x = THREE.MathUtils.lerp(0.18, 0.08, sp) - my * 0.08;
-        lidPivot.rotation.x = THREE.MathUtils.lerp(-0.32, -0.18, sp);
+        laptop.position.y = -1.1 + Math.sin(Date.now() * 0.0014) * 0.06;
+        laptop.rotation.y = mx * 0.14;
+        laptop.rotation.x = 0.08 - my * 0.07;
+        pivot.rotation.x = -0.22;
         renderer.render(scene, camera);
       })();
     }
