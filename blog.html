@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — Charran.dev | Charran Mohanraj</title>
+  <title>Blog — charran.dev | Charran Mohanraj</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'ui-monospace', 'monospace'] },
@@ -19,41 +20,80 @@
     };
   </script>
   <style>
-    .glass-card { background: rgba(255,255,255,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(15,23,42,0.08); box-shadow: 0 10px 30px -12px rgba(15,23,42,0.08); }
-    .prose-custom code:not(pre code) { font-family: 'JetBrains Mono', monospace; font-size: 0.875em; padding: 0.15rem 0.4rem; border-radius: 0.375rem; background: rgba(16,185,129,0.12); color: #047857; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
+    .prose-custom code:not(pre code) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      background: rgba(16, 185, 129, 0.12);
+      color: #047857;
+    }
+    .dark body {
+      background-color: #05080f;
+      color: #f1f5f9;
+    }
+    .dark .glass-card {
+      background: rgba(12, 18, 29, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+    .dark .prose-custom code:not(pre code) {
+      color: #34d399;
+    }
   </style>
 </head>
-<body class="bg-surface text-slate-900 font-sans antialiased">
-  <div class="fixed top-[-10%] left-[10%] w-[45vw] h-[45vw] rounded-full bg-sky-200/35 blur-[110px] pointer-events-none z-0"></div>
+<body class="bg-surface text-slate-900 dark:bg-[#05080f] dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+  <div class="fixed top-[-10%] left-[10%] w-[45vw] h-[45vw] rounded-full bg-sky-200/35 dark:bg-sky-500/10 blur-[110px] pointer-events-none z-0"></div>
 
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-[#05080f]/75 backdrop-blur-xl transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-mono font-semibold text-sm sm:text-base flex items-center gap-2 text-slate-900">
+      <a href="index.html" class="font-mono font-semibold text-sm sm:text-base flex items-center gap-2 text-slate-900 dark:text-white">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-        <span>Charran.dev</span>
+        <span>charran.dev</span>
       </a>
       <nav class="flex items-center gap-1 sm:gap-2">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">Home</a>
-        <a href="projects.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60">Projects</a>
-        <a href="blog.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-500/10">Blog</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06]">Home</a>
+        <a href="projects.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06]">Projects</a>
+        <a href="blog.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-500/10">Blog</a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark and light mode"
+          class="ml-1.5 p-2 rounded-lg border border-slate-300/80 dark:border-white/[0.14] bg-white/70 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:border-emerald-500/50 transition-all"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="blog-index" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-24">
-    <a href="index.html" class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 hover:text-emerald-700 mb-6">← Back to Home</a>
-    <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 mb-2">// technical writing</p>
-    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-10">Blog &amp; Case Studies</h1>
+    <a href="index.html" class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 mb-6">← Back to Home</a>
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">// technical writing</p>
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-10">Blog &amp; Case Studies</h1>
     <div id="blog-list" class="grid grid-cols-1 gap-4"></div>
   </main>
 
   <article id="article-reader" class="hidden relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24">
-    <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 font-mono text-xs text-slate-500 hover:text-emerald-700 mb-8">← All Articles</button>
+    <button type="button" onclick="closeArticle()" class="inline-flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 mb-8">← All Articles</button>
     <div class="rounded-2xl glass-card p-6 sm:p-10">
-      <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 mb-3"></div>
-      <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-4"></h1>
+      <div id="article-meta" class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-500 dark:text-slate-400 mb-3"></div>
+      <h1 id="article-title" class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4"></h1>
       <div id="article-tags" class="flex flex-wrap gap-2 mb-8"></div>
-      <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 leading-relaxed"></div>
+      <div id="article-body" class="prose-custom space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
     </div>
   </article>
 
@@ -70,7 +110,7 @@
           { type: 'p', text: 'I have officially joined the <strong>FlyRank AI Machine Learning Internship</strong> (remote, self-paced cohort), focused on applied ML engineering and building transparent, portfolio-ready work.' },
           { type: 'h2', text: 'Builder Ladder Starting Level: Curious' },
           { type: 'p', text: 'The program tracks growth across four stages: <code>Curious</code> → <code>Tinkerer</code> → <code>Builder</code> → <code>Shipper</code>. I logged my starting baseline as <strong>Curious</strong> to establish a clear before/after signal for mentors and peers.' },
-          { type: 'p', text: '<a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs">Visit flyrank.ai →</a>' },
+          { type: 'p', text: '<a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 hover:bg-slate-800 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-mono text-xs transition-colors">Visit flyrank.ai →</a>' },
         ],
       },
       {
@@ -135,7 +175,7 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
         tags: ['Research', 'MATLAB', 'IJARCCE'],
         content: [
           { type: 'p', text: 'This published <strong>IJARCCE</strong> study models an autonomous UAV acting as a dynamic aerial relay node, achieving a validated <strong>40–50 dBm improvement</strong> in received signal strength.' },
-          { type: 'p', text: '<a href="https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs">Read Full Paper on IJARCCE (PDF) →</a>' },
+          { type: 'p', text: '<a href="https://ijarcce.com/wp-content/uploads/2024/06/IJARCCE.2024.13603.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-emerald-500 hover:bg-slate-800 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-mono text-xs transition-colors">Read Full Paper on IJARCCE (PDF) →</a>' },
         ],
       },
     ];
@@ -144,9 +184,9 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
     function renderList() {
       document.getElementById('blog-list').innerHTML = POSTS.map(p => `
         <button type="button" onclick="openArticle('${p.id}')" class="text-left group rounded-2xl glass-card p-6 hover:border-emerald-500/40 transition-all">
-          <div class="font-mono text-xs text-slate-500 mb-1.5">${p.date} · ${p.readTime}</div>
-          <h2 class="text-lg font-semibold text-slate-900 group-hover:text-emerald-700">${p.title}</h2>
-          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">${p.excerpt}</p>
+          <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mb-1.5">${p.date} · ${p.readTime}</div>
+          <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">${p.title}</h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.excerpt}</p>
         </button>
       `).join('');
     }
@@ -154,11 +194,11 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
       const p = POSTS.find(x => x.id === id); if (!p) return;
       document.getElementById('article-meta').textContent = `${p.date} · ${p.readTime}`;
       document.getElementById('article-title').textContent = p.title;
-      document.getElementById('article-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-emerald-500/10 text-emerald-700">#${t.toLowerCase()}</span>`).join('');
+      document.getElementById('article-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">#${t.toLowerCase()}</span>`).join('');
       document.getElementById('article-body').innerHTML = p.content.map(b => {
-        if (b.type === 'h2') return `<h2 class="text-xl font-bold text-slate-900 pt-3">${b.text}</h2>`;
+        if (b.type === 'h2') return `<h2 class="text-xl font-bold text-slate-900 dark:text-white pt-3">${b.text}</h2>`;
         if (b.type === 'p') return `<p>${b.text}</p>`;
-        if (b.type === 'code') return `<div class="rounded-xl bg-slate-900 text-slate-100 overflow-hidden"><div class="px-4 py-2 border-b border-white/[0.08] font-mono text-xs text-slate-400">${b.lang}</div><pre class="p-4 overflow-x-auto font-mono text-xs sm:text-sm"><code>${escapeHtml(b.code)}</code></pre></div>`;
+        if (b.type === 'code') return `<div class="rounded-xl bg-slate-950 text-slate-100 border border-white/[0.08] overflow-hidden"><div class="px-4 py-2 border-b border-white/[0.08] font-mono text-xs text-slate-400">${b.lang}</div><pre class="p-4 overflow-x-auto font-mono text-xs sm:text-sm"><code>${escapeHtml(b.code)}</code></pre></div>`;
         return '';
       }).join('');
       document.getElementById('blog-index').classList.add('hidden');
@@ -171,6 +211,18 @@ def run_clustering_cached(X_input, method, n_clusters=3, gamma=1.0, neighbors=10
     }
 
     renderList();
+
+    // Theme Toggle (defaults to clean white / light mode)
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
   </script>
 </body>
 </html>
